@@ -6,32 +6,72 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Deploying a multi-agent AI contract risk analysis system on AWS
+# Deploying ContractGuard AI on AWS: the contract analysis web app and the multi-agent AI system
 
 #### Overview
 
-This workshop deploys **ContractGuard AI** from scratch in one AWS account: build a secure VPC, create a
-least-privilege IAM role, create SQS queues, S3 buckets, DynamoDB tables and a Secrets Manager secret, then run
-9 Docker containers and the legal data pipeline on Amazon EC2. Finally you submit a test contract, follow the three
-agents on Langfuse and clean up every resource.
+This workshop rebuilds **the whole ContractGuard AI** in one AWS account, from preparing the account until the web app
+and the model talk to each other, then tests it, cleans it up and records the demo.
 
-You will practise:
-+ **Network and security:** VPC, subnet, a Security Group with no inbound port, VPC Gateway Endpoints for S3 and
-  DynamoDB, an IAM instance role with IMDSv2.
-+ **Event-driven architecture:** SQS with a Dead-Letter Queue, asynchronous processing, a DynamoDB lease that prevents
-  duplicate processing.
-+ **Secret management:** API keys live in Secrets Manager and the host's `.env`, never hard-coded in code or GitHub.
-+ **Monitoring:** per-stage traces and tokens on Langfuse, metrics/alerts from the monitoring service.
+| Part | You build | Services | Done on |
+| --- | --- | --- | --- |
+| **A. ContractGuard web (5.2)** | React front end and .NET API: sign-up, contract upload, results, chatbot, report export | Supabase, SES, Google OAuth, SQS, S3, ECS Fargate, ALB, CloudFront (AWS CDK) | Your computer: Git, Docker, Node.js, .NET SDK, AWS CLI |
+| **B. AI model (5.3)** | 9 containers on EC2 and the legal data pipeline | VPC, EC2, S3, SQS, DynamoDB, Secrets Manager, Gemini, Supabase, Qdrant, Tavily, Langfuse | AWS CloudShell and Session Manager |
+
+Each part starts with **Prerequisites** (including the IAM roles created up front), then one section per service:
+**create** the service, then **connect** it to the component that uses it, with a check command. The two parts only
+exchange data through S3 and SQS; section 5.3.15 plugs the model into the web's bucket and queues. Testing, clean-up and
+the demo cover the whole system in 5.4–5.6.
+
+#### FCAJ criteria map
+
+| Criterion | Sections |
+| --- | --- |
+| Overview | [5.1](5.1-overview/), [5.2](5.2-web/), [5.3](5.3-model/) |
+| Prerequisite | [5.2.1](5.2-web/5.2.1-prerequisite/), [5.3.1](5.3-model/5.3.1-prerequisite/) |
+| Architecture & Data Flow | [5.1](5.1-overview/), [5.2](5.2-web/), [5.3](5.3-model/) |
+| Step-by-step Lab Guide | [5.2.2](5.2-web/5.2.2-supabase/)–[5.2.7](5.2-web/5.2.7-ecs-cloudfront/), [5.3.2](5.3-model/5.3.2-vpc/)–[5.3.15](5.3-model/5.3.15-connect-web/) |
+| Testing & Validation (logs, metrics, alerts) | [5.4](5.4-testing/) |
+| Clean-up | [5.5](5.5-cleanup/) |
+| Demo | [5.6](5.6-demo/) |
+
+{{% notice warning %}}
+Several resources are billed by the hour (EC2, Application Load Balancer, ECS Fargate). Do the lab in one or two days,
+then clean up with [5.5](5.5-cleanup/). The cost estimate is in the [Proposal](../2-proposal/).
+{{% /notice %}}
 
 #### Contents
 
-1. [Introduction](5.1-workshop-overview/)
-2. [Prerequisites](5.2-prerequisite/)
-3. [Network and security](5.3-network-security/)
-4. [Data services and secrets](5.4-data-services/)
-5. [Deploying to Amazon EC2](5.5-deploy-ec2/)
-6. [Legal data pipeline](5.6-data-pipeline/)
-7. [Testing and monitoring](5.7-testing/)
-8. [Product demo](5.8-demo/)
-9. [Troubleshooting and lessons learned](5.9-troubleshooting/)
-10. [Clean-up](5.10-cleanup/)
+- [5.1 Workshop overview](5.1-overview/)
+- [5.2 Part A: ContractGuard web](5.2-web/)
+    - [5.2.1 Prerequisites](5.2-web/5.2.1-prerequisite/)
+    - [5.2.2 Supabase PostgreSQL](5.2-web/5.2.2-supabase/)
+    - [5.2.3 Amazon SES](5.2-web/5.2.3-ses/)
+    - [5.2.4 Google OAuth](5.2-web/5.2.4-google-oauth/)
+    - [5.2.5 Amazon SQS](5.2-web/5.2.5-sqs/)
+    - [5.2.6 Amazon S3](5.2-web/5.2.6-s3/)
+    - [5.2.7 ECS Fargate, ALB and CloudFront (AWS CDK)](5.2-web/5.2.7-ecs-cloudfront/)
+- [5.3 Part B: AI model](5.3-model/)
+    - [5.3.1 Prerequisites](5.3-model/5.3.1-prerequisite/)
+    - [5.3.2 Amazon VPC](5.3-model/5.3.2-vpc/)
+    - [5.3.3 Amazon EC2](5.3-model/5.3.3-ec2/)
+    - [5.3.4 Amazon S3](5.3-model/5.3.4-s3/)
+    - [5.3.5 Amazon SQS](5.3-model/5.3.5-sqs/)
+    - [5.3.6 Amazon DynamoDB](5.3-model/5.3.6-dynamodb/)
+    - [5.3.7 AWS Secrets Manager](5.3-model/5.3.7-secrets-manager/)
+    - [5.3.8 Google Gemini API](5.3-model/5.3.8-gemini/)
+    - [5.3.9 Supabase (legal store)](5.3-model/5.3.9-supabase/)
+    - [5.3.10 Qdrant Cloud](5.3-model/5.3.10-qdrant/)
+    - [5.3.11 Tavily](5.3-model/5.3.11-tavily/)
+    - [5.3.12 Langfuse](5.3-model/5.3.12-langfuse/)
+    - [5.3.13 Running the 9 services with Docker Compose](5.3-model/5.3.13-run-services/)
+    - [5.3.14 Legal data pipeline](5.3-model/5.3.14-data-pipeline/)
+    - [5.3.15 Connecting the model to the web](5.3-model/5.3.15-connect-web/)
+- [5.4 Testing and validation](5.4-testing/)
+    - [5.4.1 Alerts with CloudWatch and SNS](5.4-testing/5.4.1-alarms/)
+    - [5.4.2 Testing on the web](5.4-testing/5.4.2-web/)
+- [5.5 Clean-up](5.5-cleanup/)
+    - [5.5.1 Clean up the model](5.5-cleanup/5.5.1-model/)
+    - [5.5.2 Clean up the web](5.5-cleanup/5.5.2-web/)
+- [5.6 Product demo](5.6-demo/)
+- [5.7 Troubleshooting and lessons learned](5.7-troubleshooting/)

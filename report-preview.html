@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report preview</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+  :root { --bg: #ffffff; --side: #1f2937; --side-text: #d1d5db; --accent: #f59e0b; --text: #1f2937; --muted: #6b7280;
+          --border: #e5e7eb; --code: #f3f4f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 "Segoe UI", Arial, sans-serif; color: var(--text); background: var(--bg); display: flex; }
+  nav { width: 320px; min-width: 320px; height: 100vh; position: sticky; top: 0; overflow-y: auto; background: var(--side);
+        color: var(--side-text); padding: 16px 0; }
+  nav .brand { padding: 0 20px 12px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  nav .brand button { background: var(--accent); border: 0; border-radius: 4px; padding: 4px 10px; font-weight: 700; cursor: pointer; }
+  nav a { display: block; padding: 5px 20px; color: var(--side-text); text-decoration: none; font-size: 14px; }
+  nav a:hover { background: #374151; color: #fff; }
+  nav a.active { background: #111827; color: var(--accent); }
+  nav a.depth1 { padding-left: 34px; } nav a.depth2 { padding-left: 50px; } nav a.depth3 { padding-left: 66px; }
+  nav a b { color: #9ca3af; font-weight: 600; margin-right: 4px; }
+  main { flex: 1; min-width: 0; padding: 32px 48px 80px; max-width: 1100px; }
+  main h1 { font-size: 30px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  main h4 { font-size: 20px; margin-top: 32px; }
+  main img { max-width: 100%; border: 1px solid var(--border); border-radius: 4px; }
+  main table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 14px; display: block; overflow-x: auto; }
+  main th, main td { border: 1px solid var(--border); padding: 6px 10px; vertical-align: top; }
+  main th { background: #f9fafb; text-align: left; }
+  main code { background: var(--code); padding: 1px 5px; border-radius: 3px; font-size: 13px; }
+  main pre { background: #111827; color: #e5e7eb; padding: 14px; border-radius: 6px; overflow-x: auto; }
+  main pre code { background: none; padding: 0; color: inherit; }
+  .notice { border-left: 4px solid; border-radius: 4px; padding: 10px 16px; margin: 16px 0; }
+  .notice > p:first-child { margin-top: 0; } .notice > :last-child { margin-bottom: 0; }
+  .notice.tip { background: #ecfdf5; border-color: #10b981; }
+  .notice.info { background: #eff6ff; border-color: #3b82f6; }
+  .notice.note { background: #f5f3ff; border-color: #8b5cf6; }
+  .notice.warning { background: #fff7ed; border-color: #f97316; }
+  .crumb { color: var(--muted); font-size: 14px; }
+  .pager { display: flex; justify-content: space-between; margin-top: 48px; border-top: 1px solid var(--border); padding-top: 16px; }
+  .pager a { color: #2563eb; text-decoration: none; }
+  @media (max-width: 800px) { body { display: block; } nav { width: 100%; height: auto; position: static; } main { padding: 16px; } }
+</style>
+</head>
+<body>
+<nav id="nav"><div class="brand"><span id="brand"></span><button id="lang" title="VI / EN"></button></div><div id="tree"></div></nav>
+<main id="main"></main>
+<script>
+// Content is read fresh from content/ on every page load by report-preview.py (GET __pages.json, no cache).
+let PAGES = [], byKey = {}, order = [];
+let lang = "vi"; try { lang = localStorage.getItem("preview-lang") || "vi"; } catch (e) {}
+const doc = p => p[lang] || p.vi || p.en;
+
+async function load() {
+  try {
+    const response = await fetch("__pages.json?t=" + Date.now(), {cache: "no-store"});
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    PAGES = await response.json();
+  } catch (error) {
+    document.getElementById("main").innerHTML = `<div class="notice warning"><p><b>Không đọc được nội dung report</b> (${error.message}).</p>
+      <p>Trang này phải mở qua server xem trước: trong thư mục report chạy <code>python report-preview.py</code>, rồi mở
+      <code>http://localhost:8765/report-preview.html</code>. Mở thẳng file (<code>file://</code>) thì trình duyệt chặn đọc file <code>.md</code>.</p></div>`;
+    return false;
+  }
+  byKey = Object.fromEntries(PAGES.map(p => [p.key, p]));
+  const children = key => PAGES.filter(p => p.parent === key).sort((a, b) => a.weight - b.weight || a.key.localeCompare(b.key));
+  order = [];
+  (function walk(key, depth) { for (const p of children(key)) { order.push([p, depth]); walk(p.key, depth + 1); } })("/", 0);
+  order.unshift([byKey["/"], -1]);
+  return true;
+}
+
+function renderMarkdown(md) {
+  const blocks = [];
+  md = md.replace(/\{\{% notice (\w+)[^%]*%\}\}([\s\S]*?)\{\{% \/notice %\}\}/g, (_, kind, inner) => {
+    blocks.push(`<div class="notice ${kind}">${window.marked ? marked.parse(inner) : inner}</div>`);
+    return `\n\nNOTICEBLOCK${blocks.length - 1}\n\n`;
+  });
+  let html = window.marked ? marked.parse(md) : `<pre>${md.replace(/</g, "&lt;")}</pre>`;
+  return html.replace(/(?:<p>)?NOTICEBLOCK(\d+)(?:<\/p>)?/g, (_, i) => blocks[+i]);
+}
+
+function show(key) {
+  const page = byKey[key] || byKey["/"];
+  const d = doc(page);
+  const main = document.getElementById("main");
+  const crumbs = []; for (let p = page; p && p.key !== "/"; p = byKey[p.parent]) crumbs.unshift(doc(p).title);
+  main.innerHTML = `<div class="crumb">${crumbs.join(" › ")}</div>` +
+    (/^\s*# /m.test(d.md) ? "" : `<h1>${d.pre ? d.pre + " " : ""}${d.title}</h1>`) + renderMarkdown(d.md);
+  main.querySelectorAll("img").forEach(img => {
+    const src = img.getAttribute("src"); if (src && src.startsWith("/")) img.src = "static" + src + "?t=" + Date.now();
+  });
+  main.querySelectorAll("a[href]").forEach(a => {
+    const href = a.getAttribute("href");
+    if (/^(https?:|mailto:|#)/.test(href)) { if (/^https?:/.test(href)) a.target = "_blank"; return; }
+    const target = new URL(href, "http://site" + page.key).pathname.toLowerCase().replace(/\/?$/, "/");
+    if (byKey[target]) a.href = "#" + target; else if (!href.endsWith(".md")) a.style.color = "#dc2626";
+  });
+  const i = order.findIndex(([p]) => p.key === page.key);
+  const link = (entry, label) => entry ? `<a href="#${entry[0].key}">${label} ${doc(entry[0]).title}</a>` : "<span></span>";
+  main.insertAdjacentHTML("beforeend", `<div class="pager">${link(order[i - 1], "←")}${link(order[i + 1], "→")}</div>`);
+  document.querySelectorAll("#tree a").forEach(a => a.classList.toggle("active", a.dataset.key === page.key));
+  document.title = d.title + " – Report preview";
+  window.scrollTo(0, 0);
+}
+
+function buildNav() {
+  document.getElementById("brand").textContent = doc(byKey["/"]).title;
+  document.getElementById("lang").textContent = lang === "vi" ? "EN" : "VI";
+  document.getElementById("tree").innerHTML = order.slice(1).map(([p, depth]) => {
+    const d = doc(p);
+    return `<a href="#${p.key}" data-key="${p.key}" class="depth${Math.min(depth, 3)}">${d.pre ? `<b>${d.pre}</b>` : ""}${d.title}</a>`;
+  }).join("");
+}
+
+document.getElementById("lang").onclick = () => {
+  lang = lang === "vi" ? "en" : "vi"; try { localStorage.setItem("preview-lang", lang); } catch (e) {} buildNav(); show(location.hash.slice(1) || "/");
+};
+window.addEventListener("hashchange", () => show(location.hash.slice(1) || "/"));
+load().then(ok => { if (ok) { buildNav(); show(location.hash.slice(1) || "/"); } });
+</script>
+</body>
+</html>
