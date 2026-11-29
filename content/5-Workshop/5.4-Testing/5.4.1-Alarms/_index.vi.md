@@ -54,3 +54,11 @@ pre: " <b> 5.4.1. </b> "
 ```bash
 aws cloudwatch set-alarm-state --alarm-name contract-risk-ec2-cpu --state-value ALARM --state-reason "Workshop alert test"
 ```
+
+Vài phút sau, email đăng ký ở bước 1 nhận thư *ALARM: "contract-risk-ec2-cpu" in Asia Pacific (Singapore)*. Muốn thử phía web thì đổi `--alarm-name` thành một alarm `contractguard-web-*` và chạy ở tài khoản web.
+
+{{% notice tip %}}
+📸 **Ảnh cần chụp:** Hộp thư: email *ALARM* do SNS `contractguard-alerts` gửi, thấy tên alarm và lý do `Workshop alert test`.
+{{% /notice %}}
+
+![Email cảnh báo](/images/5-Workshop/model/model-alarms.png)

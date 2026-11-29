@@ -68,10 +68,10 @@ Test as a real user in the browser, with the real model behind it.
 
 #### Error scenarios on the web
 
-| Web scenario | How | Expected | Actual result |
-| --- | --- | --- | --- |
-| Wrong file format | Upload a `.txt` file or a PDF over 20 MB | The UI rejects it, no new object in `quarantine/` | [fill in] |
-| Model down | On EC2 run `docker compose stop worker`, then analyse a contract | After 10 minutes the page marks the job `failed` (no worker picked it up); `docker compose start worker` to recover | [fill in] |
-| Cancel midway | Click **Cancel** during an analysis | The page shows cancelled; DynamoDB `outcome = cancelled` | [fill in] |
-| Several contracts at once | Upload 3 contracts in a row | All 3 finish in turn, none lost | [fill in] |
-| Wrong password | Sign in with a wrong password | An error message that does not reveal whether the email exists | [fill in] |
+| Web scenario | How | Expected |
+| --- | --- | --- |
+| Wrong file format | Upload a `.txt` file or a PDF over 20 MB | The UI rejects it, no new object in `quarantine/` |
+| Model down | On EC2 run `docker compose stop worker`, then analyse a contract | After 10 minutes the page marks the job `failed` (no worker picked it up); `docker compose start worker` to recover |
+| Cancel midway | Click **Cancel** during an analysis | The page shows cancelled; DynamoDB `outcome = cancelled` |
+| Several contracts at once | Upload 3 contracts in a row | All 3 finish in turn, none lost |
+| Wrong password | Sign in with a wrong password | An error message that does not reveal whether the email exists |

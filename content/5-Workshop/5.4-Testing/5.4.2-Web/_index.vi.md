@@ -68,10 +68,10 @@ Kiểm thử như người dùng thật trên trình duyệt, với model thật
 
 #### Kịch bản lỗi trên web
 
-| Kịch bản trên web | Cách tạo | Kỳ vọng | Kết quả thực tế |
-| --- | --- | --- | --- |
-| File sai định dạng | Upload một file `.txt` hoặc PDF > 20 MB | Giao diện từ chối, không có object mới trong `quarantine/` | [điền] |
-| Model tắt | Trên EC2 chạy `docker compose stop worker`, rồi phân tích một hợp đồng | Sau 10 phút trang báo job `failed` (worker không nhận việc); chạy `docker compose start worker` để khôi phục | [điền] |
-| Hủy giữa chừng | Bấm **Hủy** khi đang phân tích | Trang hiện đã hủy; DynamoDB `outcome = cancelled` | [điền] |
-| Nhiều hợp đồng cùng lúc | Upload 3 hợp đồng liên tiếp | Lần lượt xong cả 3, không job nào bị mất | [điền] |
-| Đăng nhập sai | Nhập sai mật khẩu | Thông báo lỗi, không lộ email có tồn tại hay không | [điền] |
+| Kịch bản trên web | Cách tạo | Kỳ vọng |
+| --- | --- | --- |
+| File sai định dạng | Upload một file `.txt` hoặc PDF > 20 MB | Giao diện từ chối, không có object mới trong `quarantine/` |
+| Model tắt | Trên EC2 chạy `docker compose stop worker`, rồi phân tích một hợp đồng | Sau 10 phút trang báo job `failed` (worker không nhận việc); chạy `docker compose start worker` để khôi phục |
+| Hủy giữa chừng | Bấm **Hủy** khi đang phân tích | Trang hiện đã hủy; DynamoDB `outcome = cancelled` |
+| Nhiều hợp đồng cùng lúc | Upload 3 hợp đồng liên tiếp | Lần lượt xong cả 3, không job nào bị mất |
+| Đăng nhập sai | Nhập sai mật khẩu | Thông báo lỗi, không lộ email có tồn tại hay không |

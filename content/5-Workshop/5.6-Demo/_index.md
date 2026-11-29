@@ -13,7 +13,7 @@ evidence**; the web link is a bonus. Under the FCAJ rules, no product demo means
 
 | Evidence | Link |
 | --- | --- |
-| 🌐 **Running ContractGuard web** | [Paste the `https://<id>.cloudfront.net` link] |
+| 🌐 **Running ContractGuard web** | <https://d2qytbpferitmc.cloudfront.net> (only live while the demo stack runs) |
 | 🎬 **End-to-end demo video (web + model)** | [Paste a YouTube *Unlisted* or public Google Drive link] |
 | 🎬 Part A demo video (optional) | [Paste the video link] |
 

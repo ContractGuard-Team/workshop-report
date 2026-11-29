@@ -7,3 +7,5 @@ report-preview.*
 .DS_Store
 .hugo_build.lock
 .vscode/
+desktop.ini
+Thumbs.db

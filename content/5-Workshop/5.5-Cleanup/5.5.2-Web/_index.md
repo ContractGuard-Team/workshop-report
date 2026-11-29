@@ -48,7 +48,7 @@ npx --yes aws-cdk@2.1149.0 destroy ContractGuard-StagingAws --force
 
 ![Deleting queues](/images/5-Workshop/web/sqs-delete.png)
 
-5. **Secrets Manager**: delete `contractguard/staging-aws/database` and `.../google` (as in 5.5.1). **SES → Identities**: select the 2 addresses → **Delete**.
+5. **Secrets Manager**: delete `contractguard/staging-aws/database` and `.../google` (as in 5.5.1). **SES → Identities**: select every verified address → **Delete**. Deleted secrets wait 7–30 days before they are gone; until then `aws secretsmanager restore-secret` brings one back.
 
 {{% notice tip %}}
 📸 **Screenshot to take:** A collage: Secrets Manager without `contractguard/*` secrets (or *Scheduled for deletion*), SES with no identity.

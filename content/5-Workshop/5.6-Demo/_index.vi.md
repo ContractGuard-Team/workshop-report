@@ -13,7 +13,7 @@ sung. Theo quy định FCAJ, không có demo sản phẩm thì mục Demo nhận
 
 | Minh chứng | Link |
 | --- | --- |
-| 🌐 **Web ContractGuard đang chạy** | [Dán link `https://<id>.cloudfront.net`] |
+| 🌐 **Web ContractGuard đang chạy** | <https://d2qytbpferitmc.cloudfront.net> (chỉ chạy khi stack demo đang bật) |
 | 🎬 **Video demo end-to-end (web + model)** | [Dán link YouTube *Unlisted* hoặc Google Drive chia sẻ công khai] |
 | 🎬 Video demo phần Web (tùy chọn) | [Dán link video] |
 

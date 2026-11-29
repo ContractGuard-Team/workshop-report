@@ -54,3 +54,10 @@ pre: " <b> 5.4.1. </b> "
 ```bash
 aws cloudwatch set-alarm-state --alarm-name contract-risk-ec2-cpu --state-value ALARM --state-reason "Workshop alert test"
 ```
+A few minutes later the email subscribed in step 1 receives *ALARM: "contract-risk-ec2-cpu" in Asia Pacific (Singapore)*. To test the web side, change `--alarm-name` to a `contractguard-web-*` alarm and run it in the web account.
+
+{{% notice tip %}}
+📸 **Screenshot to take:** The inbox: the *ALARM* email sent by the `contractguard-alerts` SNS topic, showing the alarm name and the `Workshop alert test` reason.
+{{% /notice %}}
+
+![Alert email](/images/5-Workshop/model/model-alarms.png)

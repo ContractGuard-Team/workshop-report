@@ -48,7 +48,7 @@ npx --yes aws-cdk@2.1149.0 destroy ContractGuard-StagingAws --force
 
 ![Xóa queue](/images/5-Workshop/web/sqs-delete.png)
 
-5. **Secrets Manager**: xóa `contractguard/staging-aws/database` và `.../google` (như 5.5.1). **SES → Identities**: chọn 2 địa chỉ → **Delete**.
+5. **Secrets Manager**: xóa `contractguard/staging-aws/database` và `.../google` (như 5.5.1). **SES → Identities**: chọn mọi địa chỉ đã xác minh → **Delete**. Secret bị xóa còn chờ 7–30 ngày mới mất hẳn; trong thời gian đó `aws secretsmanager restore-secret` lấy lại được.
 
 {{% notice tip %}}
 📸 **Ảnh cần chụp:** Ghép: Secrets Manager không còn secret `contractguard/*` (hoặc đang *Scheduled for deletion*), SES không còn identity.
