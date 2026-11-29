@@ -1,1 +1,9 @@
 public/*
+
+# Không thuộc nội dung report: ghi chú, hướng dẫn, công cụ xem trước, file máy
+REPORT-GUIDE.md
+SCREENSHOTS.md
+report-preview.*
+.DS_Store
+.hugo_build.lock
+.vscode/
