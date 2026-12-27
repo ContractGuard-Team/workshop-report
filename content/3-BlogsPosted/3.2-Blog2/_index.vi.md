@@ -12,7 +12,7 @@ pre: " <b> 3.2. </b> "
 
 # [Amazon Bedrock Guardrails]
 
-&emsp; **Link bài đăng:** [https://www.facebook.com/groups/awsstudygroupfcj]
+&emsp; **Link bài đăng:** [https://www.facebook.com/groups/awsstudygroupfcj/permalink/2352694998828792/]
 
 &emsp; **Ngày đăng:** [28/11/2026]
 

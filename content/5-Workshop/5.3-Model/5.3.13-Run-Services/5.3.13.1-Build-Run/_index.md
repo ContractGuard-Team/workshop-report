@@ -15,10 +15,6 @@ grep -c "^GEMINI_API_KEY=." .env   # 1 = key is set (the value is not printed)
 git check-ignore -v .env           # .env is never committed
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The output of the 3 `.env` checks (your queues/buckets/secret, the `1` for the Gemini key, `.gitignore:...:.env`). **Never capture the `GEMINI_API_KEY` content.**
-{{% /notice %}}
-
 ![.env configured](/images/5-Workshop/5.5-Deploy-EC2/env-configured.png)
 
 2. `setup.sh` checks Compose ≥ 2.24 and a production `.env` (no API key inside, all 8 `CONFIG_TOKEN_*`, `models/`
@@ -32,15 +28,7 @@ sh infrastructure/ec2/deploy.sh
 docker compose ps
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The part of the `deploy.sh` log showing `AWS identity from container: ...ContractRisk-EC2-Role...` and `MCP S3 read-only access OK`.
-{{% /notice %}}
-
 ![AWS preflight](/images/5-Workshop/5.5-Deploy-EC2/preflight.png)
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The `docker compose ps` output: the 9 services `config`, `monitoring`, `input-processing`, `agent-1`, `agent-2`, `agent-3`, `langgraph`, `mcp`, `worker` all *Up (healthy)*.
-{{% /notice %}}
 
 ![9 healthy services](/images/5-Workshop/5.5-Deploy-EC2/compose-ps.png)
 
@@ -52,9 +40,5 @@ for S in agent-1 agent-2 agent-3 langgraph mcp; do
 done
 docker compose exec -T worker python -m workers --check-config
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The `common.service_health` output of the 5 services (all ready) and `python -m workers --check-config` with no error.
-{{% /notice %}}
 
 ![Per-service readiness](/images/5-Workshop/model/service-health.png)

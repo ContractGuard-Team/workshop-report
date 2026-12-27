@@ -20,10 +20,6 @@ an analysis request to SQS. Real analysis results arrive in Part B; until then y
 
 #### Architecture
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The Part A architecture diagram (CloudFront, S3, ALB, ECS Fargate, documents S3, SQS, Supabase, SES, Secrets Manager, CloudWatch). Draw it in draw.io with the AWS Architecture Icons and export a PNG.
-{{% /notice %}}
-
 ![Part A architecture](/images/5-Workshop/web/web-architecture.png)
 
 | Component | Configuration | Why |

@@ -12,10 +12,6 @@ Ba agent gọi Google Gemini (`gemini-3.5-flash-lite`) qua REST. Key Gemini **ch
 
 1. Mở [Google AI Studio](https://aistudio.google.com) → **Get API key** → **Create API key**, chọn một project Google Cloud. Copy key (chỉ dán vào lệnh ở bước dưới).
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Google AI Studio → **API keys**: key vừa tạo (che giá trị key).
-{{% /notice %}}
-
 ![API key Gemini](/images/5-Workshop/model/gemini-key.png)
 
 #### Kết nối agent với Gemini
@@ -96,9 +92,5 @@ except Exception as e:
 '
 done
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal EC2: `Gemini model endpoint: 200` và dòng `1` của lệnh `grep -c` (không lộ key).
-{{% /notice %}}
 
 ![Kết nối Gemini](/images/5-Workshop/model/gemini-connect-test.png)

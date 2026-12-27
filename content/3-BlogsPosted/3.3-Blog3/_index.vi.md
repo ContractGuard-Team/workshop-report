@@ -12,7 +12,7 @@ pre: " <b> 3.3. </b> "
 
 # [Kiến trúc AWS Serverless]
 
-&emsp; **Link bài đăng:** [https://www.facebook.com/share/p/16SMvUeV18i/?]
+&emsp; **Link bài đăng:** [https://www.facebook.com/groups/awsstudygroupfcj/permalink/2353172765447682/]
 
 &emsp; **Ngày đăng:** [29/11/2026]
 

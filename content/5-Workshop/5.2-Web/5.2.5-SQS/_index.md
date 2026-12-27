@@ -19,25 +19,13 @@ The 4 queues are where the web and the model meet. The CDK stack only **imports*
 
 1. **Amazon SQS → Create queue** → *Standard* → *Name* = `contractguard-dev-analysis-requests-dlq`, defaults, *Encryption* = **SSE-SQS** → **Create queue**. Repeat for the other 3 DLQs in the table.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** SQS → **Create queue**: *Standard* type, the `...-dlq` name, *Encryption* = SSE-SQS.
-{{% /notice %}}
-
 ![Creating a DLQ](/images/5-Workshop/web/sqs-create-dlq.png)
 
 2. **Create queue** for `contractguard-dev-analysis-requests`: *Visibility timeout* = **15 minutes**, *Receive message wait time* = **20 seconds**, *Encryption* = SSE-SQS; **Dead-letter queue** → *Enabled*, pick `...-analysis-requests-dlq`, *Maximum receives* = **3** → **Create queue**. Repeat for the other 3 queues with the visibility timeouts in the table.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** SQS → **Create queue** of a main queue: *Visibility timeout* 15 minutes, **Dead-letter queue** pointing to its `...-dlq`, *Maximum receives* = 3.
-{{% /notice %}}
-
 ![Creating a main queue](/images/5-Workshop/web/sqs-create-main.png)
 
 3. Open **Queues** filtered by `contractguard-dev`: 8 queues, *Encryption* = SSE-SQS.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** SQS console → **Queues**, filtered by `contractguard-dev`: 4 main queues and 4 `-dlq` queues, *Encryption* = SSE-SQS.
-{{% /notice %}}
 
 ![The web's eight SQS queues](/images/5-Workshop/web/web-queues.png)
 

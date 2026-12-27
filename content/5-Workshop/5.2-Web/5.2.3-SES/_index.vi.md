@@ -12,17 +12,9 @@ API gửi email xác minh tài khoản, quên mật khẩu và lời mời qua S
 
 1. **Amazon SES → Configuration → Identities → Create identity** → *Email address* → nhập email gửi (đúng `EmailSender` ở 5.2.1.2) → **Create identity**. Làm lại cho email người dùng thử.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SES → **Create identity**: chọn *Email address*, ô email đã điền.
-{{% /notice %}}
-
 ![Tạo identity SES](/images/5-Workshop/web/ses-create-identity.png)
 
 2. Mở hộp thư từng địa chỉ, bấm link *Email Address Verification Request*. Quay lại **Identities**: cả hai có *Identity status* = **Verified**.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Amazon SES console → **Identities**: hai địa chỉ email có *Identity status* = **Verified**.
-{{% /notice %}}
 
 ![SES identities đã xác minh](/images/5-Workshop/web/ses-identities.png)
 

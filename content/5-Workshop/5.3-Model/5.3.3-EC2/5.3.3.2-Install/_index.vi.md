@@ -25,10 +25,6 @@ sudo usermod -aG docker ubuntu
 exit   # thoát rồi chạy lại "sudo su - ubuntu" để nhận nhóm docker
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal Session Manager cuối lệnh cài đặt: `docker-ce`, `docker-compose-plugin` và `aws-cli` cài xong, không lỗi.
-{{% /notice %}}
-
 ![Cài Docker trên EC2](/images/5-Workshop/model/docker-install.png)
 
 2. Kiểm tra công cụ và clone repository vào `/opt` (data pipeline chạy với `ProtectHome=true` nên không đọc được
@@ -40,10 +36,6 @@ sudo install -d -m 755 -o ubuntu -g ubuntu /opt/contract-risk-management
 git clone https://github.com/<ORG>/contract-risk-management.git /opt/contract-risk-management
 cd /opt/contract-risk-management && git rev-parse --short HEAD
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal Session Manager sau lệnh `docker version && docker compose version && aws sts get-caller-identity`: Compose ≥ 2.24 và `Arn` chứa `assumed-role/ContractRisk-EC2-Role`.
-{{% /notice %}}
 
 ![Docker đã cài](/images/5-Workshop/5.5-Deploy-EC2/docker-installed.png)
 
@@ -79,9 +71,5 @@ python3.12 -m venv .venv312
 .venv312/bin/python scripts/download_models.py
 chmod -R a+rX models && du -sh models
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Kết quả `du -sh models` sau khi `download_models.py` chạy xong (khoảng 3,3 GB).
-{{% /notice %}}
 
 ![Model đã tải](/images/5-Workshop/5.5-Deploy-EC2/models-downloaded.png)

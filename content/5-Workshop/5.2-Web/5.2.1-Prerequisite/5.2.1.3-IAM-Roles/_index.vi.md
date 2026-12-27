@@ -30,16 +30,8 @@ CDK triển khai bằng các IAM role riêng thay vì dùng thẳng quyền củ
 npx --yes aws-cdk@2.1149.0 bootstrap
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal sau `cdk bootstrap`: dòng `✅ Environment aws://<ACCOUNT_ID>/ap-southeast-1 bootstrapped`.
-{{% /notice %}}
-
 ![CDK bootstrap](/images/5-Workshop/web/cdk-bootstrap.png)
 
 2. Mở **CloudFormation → Stacks**: có stack `CDKToolkit` *CREATE_COMPLETE*. Mở **IAM → Roles**, lọc `cdk-hnb659fds`: thấy 5 role deploy, cfn-exec, file-publishing, image-publishing, lookup.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** IAM → **Roles**, lọc `cdk-hnb659fds`: 5 role do bootstrap tạo.
-{{% /notice %}}
 
 ![Role của CDK](/images/5-Workshop/web/cdk-roles.png)

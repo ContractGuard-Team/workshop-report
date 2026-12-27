@@ -37,10 +37,6 @@ aws --version
 jq --version
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The CloudShell window after `aws sts get-caller-identity` and `jq --version` (Account ID visible).
-{{% /notice %}}
-
 ![AWS CloudShell](/images/5-Workshop/5.2-Prerequisite/cloudshell.png)
 
 Create the variables file used by the terminal checks (CloudShell keeps the home folder between sessions):
@@ -75,10 +71,6 @@ Every time you reopen CloudShell, run `source ~/cr.env` before continuing.
 | Tavily | An API key (web search for Agents 2/3) |
 | Langfuse Cloud | One project, its public key, secret key and region (EU/US/JP) |
 | GitHub | Access to clone the `contract-risk-management` repository |
-
-{{% notice tip %}}
-📸 **Screenshot to take:** One collage of: the Google AI Studio API keys page (key hidden), the Qdrant Cloud cluster, the Supabase project, the Tavily API key and the Langfuse project (every key value hidden).
-{{% /notice %}}
 
 ![External service accounts](/images/5-Workshop/5.2-Prerequisite/external-accounts.png)
 

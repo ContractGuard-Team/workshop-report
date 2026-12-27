@@ -12,7 +12,7 @@ pre: " <b> 3.1. </b> "
 
 # [AWS Lambda – Điện toán Serverless]
 
-&emsp; **Link bài đăng:** [https://www.facebook.com/groups/awsstudygroupfcj]
+&emsp; **Link bài đăng:** [https://www.facebook.com/groups/awsstudygroupfcj/permalink/2352167218881570/]
 
 &emsp; **Ngày đăng:** [28/11/2026]
 

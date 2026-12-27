@@ -19,10 +19,6 @@ kết quả mẫu.
 
 #### Kiến trúc
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Sơ đồ kiến trúc phần Web (CloudFront, S3, ALB, ECS Fargate, S3 tài liệu, SQS, Supabase, SES, Secrets Manager, CloudWatch). Vẽ bằng draw.io với AWS Architecture Icons, xuất PNG.
-{{% /notice %}}
-
 ![Kiến trúc phần Web](/images/5-Workshop/web/web-architecture.png)
 
 | Thành phần | Cấu hình | Lý do |

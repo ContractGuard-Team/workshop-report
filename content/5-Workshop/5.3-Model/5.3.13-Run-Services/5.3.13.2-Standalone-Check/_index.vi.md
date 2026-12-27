@@ -15,10 +15,6 @@ docker compose up -d --no-deps --wait worker
 docker compose logs --tail 50 worker
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** `docker compose logs --tail 50 worker` sau khi bật `WORKER_ENABLED=true`: worker bắt đầu long-poll queue, không có lỗi cấu hình.
-{{% /notice %}}
-
 ![Worker đang nhận việc](/images/5-Workshop/5.5-Deploy-EC2/worker-enabled.png)
 
 {{% notice info %}}
@@ -77,10 +73,6 @@ cd /opt/contract-risk-management
 docker compose logs -f --tail 20 worker langgraph agent-1 agent-2 agent-3
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Log trên EC2 khi job đang chạy: thấy worker nhận job, langgraph gọi `agent_1` theo từng chunk rồi `agent_2`, `agent_3`, và dòng hoàn tất.
-{{% /notice %}}
-
 ![Log ba agent](/images/5-Workshop/5.7-Testing/agents-logs.png)
 
 5. **Xem tiến độ trên DynamoDB** (dòng của hợp đồng được ghi đè ở mỗi bước; web nhận tiến độ qua message `progress`):
@@ -95,10 +87,6 @@ aws dynamodb get-item --table-name contract-risk-jobs \
 aws dynamodb get-item --table-name contract-risk-job-events \
   --key "{\"job_id\":{\"S\":\"$JOB_ID\"},\"event_id\":{\"S\":\"outcome\"}}" --output json
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Kết quả `get-item`: `location`/`stage` (ví dụ `agent_2_risk_scoring...`) và `progress` tăng dần; chụp thêm dòng `outcome` = `completed` sau khi job xong.
-{{% /notice %}}
 
 ![Tiến độ trên DynamoDB](/images/5-Workshop/5.7-Testing/dynamodb-progress.png)
 

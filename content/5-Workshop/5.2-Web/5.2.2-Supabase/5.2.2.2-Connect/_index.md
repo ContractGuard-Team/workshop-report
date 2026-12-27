@@ -24,10 +24,6 @@ On an Apple-silicon Mac add `--platform linux/amd64` to both `docker build` and 
 bundle is built for `linux-x64`).
 {{% /notice %}}
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The terminal after `docker run ... contractguard-migrate`: the *Applying migration* and *Done* lines (connection string not shown).
-{{% /notice %}}
-
 ![Running the migrations](/images/5-Workshop/web/supabase-migration-run.png)
 
 2. Check: Supabase → **Table Editor** → pick the **`app`** schema: it lists `user_account`, `organization`, `contract`,
@@ -38,16 +34,8 @@ Do not add the `app` schema to **Settings → Data API → Exposed schemas**. Th
 over a PostgreSQL connection; Supabase's Data API (used by Part B) exposes only the legal tables in `public`.
 {{% /notice %}}
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Supabase **Table Editor** on the `app` schema: the `user_account`, `contract`, `analysis_run`, `clause`, `finding`... tables.
-{{% /notice %}}
-
 ![Web database migration](/images/5-Workshop/web/supabase-app-schema.png)
 
 3. Store the connection string for the API: **Secrets Manager → Store a new secret** → *Other type of secret* → **Plaintext** tab, paste the connection string from 5.2.2.1 → **Next** → *Secret name* = `contractguard/staging-aws/database` → **Next** → **Store**. ECS injects it into the API's `Database__ConnectionString`.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** Secrets Manager → **Store a new secret**: the *Plaintext* tab (connection string hidden) and the name `contractguard/staging-aws/database`.
-{{% /notice %}}
 
 ![Database secret](/images/5-Workshop/web/secret-database.png)

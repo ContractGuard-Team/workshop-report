@@ -13,19 +13,11 @@ The legal store **shares the Supabase project with the web** (created in 5.2.2) 
 1. **Create the schema in Supabase:** open the project → **SQL Editor**, run
    `data_pipeline/migrations/001_legal_schema.sql`, then `002_versions_without_s3_json.sql`.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Supabase → **SQL Editor** after running `001_legal_schema.sql` (*Success*), and the **Table Editor** listing `legal_documents`, `legal_document_versions`, `legal_articles`, `legal_relations`, `ingest_jobs`, `crawl_runs`.
-{{% /notice %}}
-
 ![Supabase migration](/images/5-Workshop/5.6-Data-pipeline/supabase-migration.png)
 
 #### Connect MCP and the data pipeline to Supabase
 
 1. Store the keys in the secret: **Secrets Manager** → `contract-risk/prod/api-keys` → **Retrieve secret value** → **Edit** → **Add row** for `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (from Supabase **Project Settings → API Keys**) → **Save**. The `config` service hands them to the right service only.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** Secrets Manager → **Edit** secret: the new `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` rows (values hidden).
-{{% /notice %}}
 
 ![Adding keys to the secret](/images/5-Workshop/model/secret-add-supabase.png)
 
@@ -83,9 +75,5 @@ except Exception as e:
     print("Connection FAILED:", type(e).__name__)
 '
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** A collage: CloudShell printing `SUPABASE_URL stored`... and the EC2 terminal getting `[]` from the Data API.
-{{% /notice %}}
 
 ![Supabase connection](/images/5-Workshop/model/supabase-connect-test.png)

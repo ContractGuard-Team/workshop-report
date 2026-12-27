@@ -14,17 +14,9 @@ sudo systemctl disable --now contract-data-collector contract-data-processor
 docker compose down
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal EC2: `systemctl disable --now` hai service và `docker compose down` (các container *Removed*).
-{{% /notice %}}
-
 ![Dừng service trên EC2](/images/5-Workshop/model/compose-down.png)
 
 2. **CloudWatch → Alarms**: chọn 4 alarm `contract-risk-*` → **Actions → Delete**.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** CloudWatch → hộp thoại **Delete alarms** với 4 alarm `contract-risk-*`.
-{{% /notice %}}
 
 ![Xóa alarm](/images/5-Workshop/model/alarms-delete.png)
 
@@ -38,10 +30,6 @@ docker compose down
 
 7. **DynamoDB → Tables**: chọn 2 bảng `contract-risk-*` → **Delete** → gõ `confirm`.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Ghép các hộp thoại xóa: EC2 *Terminate*, *Delete VPC*, *Delete bucket*, *Delete queue*, *Delete tables*.
-{{% /notice %}}
-
 ![Đã dọn sạch tài nguyên](/images/5-Workshop/5.10-Cleanup/cleanup-verify.png)
 
 8. **Secrets Manager** → `contract-risk/prod/api-keys` → **Actions → Delete secret** → *Waiting period* = 7 ngày (tối thiểu trên console) → **Schedule deletion**. Muốn xóa ngay, chạy lệnh dưới trong CloudShell:
@@ -50,17 +38,9 @@ docker compose down
 aws secretsmanager delete-secret --secret-id contract-risk/prod/api-keys --force-delete-without-recovery
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Secrets Manager → hộp thoại **Delete secret** với *Waiting period*.
-{{% /notice %}}
-
 ![Xóa secret](/images/5-Workshop/model/secret-delete.png)
 
 9. **IAM → Roles** → `ContractRisk-EC2-Role` → **Delete** → gõ tên role: inline policy và instance profile bị xóa theo.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** IAM → hộp thoại **Delete role** `ContractRisk-EC2-Role`.
-{{% /notice %}}
 
 ![Xóa IAM role](/images/5-Workshop/model/iam-role-delete.png)
 

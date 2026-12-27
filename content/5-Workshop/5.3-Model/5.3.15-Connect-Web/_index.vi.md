@@ -20,10 +20,6 @@ Trình duyệt ─► S3 contractguard-dev-documents-* (quarantine/) ◄─► w
 
 1. Xóa yêu cầu cũ (nếu bạn đã thử upload trước khi model chạy): **SQS** → `contractguard-dev-analysis-requests` → **Purge** → gõ `purge` → **Purge**.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SQS console → `contractguard-dev-analysis-requests`: *Messages available* = 0 sau khi purge.
-{{% /notice %}}
-
 ![Xóa message cũ](/images/5-Workshop/model/purge-queue.png)
 
 2. **Trên EC2**, kiểm tra role đã truy cập được tài nguyên của web (policy `contract-risk-web-access`, mục 5.3.1.2):
@@ -54,9 +50,5 @@ docker compose up -d --wait
 docker compose exec -T worker python -m workers --check-config
 docker compose logs --tail 30 worker
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal EC2: `web bucket reachable`, số message của 3 queue web, kết quả `grep` thấy 4 URL `contractguard-dev-*` và bucket của web, `--check-config` không lỗi.
-{{% /notice %}}
 
 ![Worker trỏ sang tài nguyên web](/images/5-Workshop/model/worker-web-config.png)

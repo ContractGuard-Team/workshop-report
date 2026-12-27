@@ -13,19 +13,11 @@ Kho pháp luật dùng **chung project Supabase với web** (tạo ở 5.2.2) nh
 1. **Tạo schema trong Supabase:** mở project → **SQL Editor**, chạy lần lượt nội dung
    `data_pipeline/migrations/001_legal_schema.sql` rồi `002_versions_without_s3_json.sql`.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Supabase → **SQL Editor** sau khi chạy `001_legal_schema.sql` (thông báo *Success*), và **Table Editor** liệt kê `legal_documents`, `legal_document_versions`, `legal_articles`, `legal_relations`, `ingest_jobs`, `crawl_runs`.
-{{% /notice %}}
-
 ![Migration Supabase](/images/5-Workshop/5.6-Data-pipeline/supabase-migration.png)
 
 #### Kết nối MCP và data pipeline với Supabase
 
 1. Lưu key vào secret: **Secrets Manager** → `contract-risk/prod/api-keys` → **Retrieve secret value** → **Edit** → **Add row** cho `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (lấy ở **Project Settings → API Keys** của Supabase) → **Save**. Service `config` sẽ cấp các khóa này cho đúng service cần dùng.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Secrets Manager → **Edit** secret: các dòng mới `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` (che giá trị).
-{{% /notice %}}
 
 ![Thêm khóa vào secret](/images/5-Workshop/model/secret-add-supabase.png)
 
@@ -83,9 +75,5 @@ except Exception as e:
     print("Connection FAILED:", type(e).__name__)
 '
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Ghép: CloudShell in `SUPABASE_URL stored`... và terminal EC2 trả `[]` từ Data API.
-{{% /notice %}}
 
 ![Kết nối Supabase](/images/5-Workshop/model/supabase-connect-test.png)

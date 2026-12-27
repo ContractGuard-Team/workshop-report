@@ -10,24 +10,12 @@ Worker đọc/ghi S3 và DynamoDB liên tục. Gateway Endpoint thêm route tớ
 
 1. **VPC → Endpoints → Create endpoint**: *Name* = `contract-risk-dynamodb-gwe`, *Type* = **AWS services**, dịch vụ `com.amazonaws.ap-southeast-1.dynamodb` loại **Gateway**, VPC `contract-risk-vpc`, tích route table public, *Policy* = Full access → **Create endpoint**.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** VPC → **Create endpoint**: dịch vụ `...dynamodb` loại *Gateway* đã chọn, route table public đã tích.
-{{% /notice %}}
-
 ![Tạo endpoint DynamoDB](/images/5-Workshop/model/endpoints-create.png)
 
 2. Mở **Endpoints**: hai endpoint S3 và DynamoDB loại *Gateway*, trạng thái *Available*.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** VPC console → **Endpoints**: hai endpoint `com.amazonaws.ap-southeast-1.s3` và `...dynamodb`, loại **Gateway**, trạng thái **Available**.
-{{% /notice %}}
-
 ![Hai VPC Gateway Endpoint](/images/5-Workshop/5.3-Network-security/gateway-endpoints.png)
 
 3. Mở route table public → tab **Routes**: hai dòng đích `pl-...` trỏ tới `vpce-...`, cùng route `0.0.0.0/0` → `igw-...`.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** VPC console → **Route tables** → route table public → tab **Routes**: hai dòng đích `pl-...` trỏ tới `vpce-...` cùng route `0.0.0.0/0` → `igw-...`.
-{{% /notice %}}
 
 ![Route table có prefix list](/images/5-Workshop/5.3-Network-security/route-table-prefix-lists.png)

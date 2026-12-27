@@ -39,10 +39,6 @@ aws --version              # aws-cli/2.x
 npx --yes aws-cdk@2.1149.0 --version
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal/Git Bash sau khi chạy các lệnh kiểm tra công cụ và `aws sts get-caller-identity` (che Account ID nếu muốn).
-{{% /notice %}}
-
 ![Phiên bản công cụ](/images/5-Workshop/web/tools-versions.png)
 
 #### Tài khoản dịch vụ ngoài
@@ -64,9 +60,5 @@ cd ContractGuard
 ```
 
 2. Mở thư mục `ContractGuard` bằng VS Code. Trong `infra/cdk/Program.cs` thay Account ID gốc (dãy 12 số ở hai dòng `Account = "..."`) bằng Account ID của bạn. Trong `infra/cdk/AppStack.cs` thay Account ID ở hằng `DevBucket` và `DevQueuePrefix`, thay `EmailSender` bằng địa chỉ email gửi bạn sẽ xác minh ở 5.2.3. Lưu file, không commit.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** VS Code → **Source Control**: diff của `Program.cs` và `AppStack.cs`, thấy Account ID và email đã thay (che Account ID nếu muốn).
-{{% /notice %}}
 
 ![Sửa source CDK](/images/5-Workshop/web/cdk-source-edit.png)

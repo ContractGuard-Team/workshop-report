@@ -17,33 +17,17 @@ models). Pick another instance type to match your cost estimate if needed.
 
 1. **EC2 → Instances → Launch instances**: *Name* = `contract-risk-ec2`, AMI **Ubuntu Server 24.04 LTS** (64-bit x86), *Instance type* = **t3.xlarge**, *Key pair* = **Proceed without a key pair**.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** EC2 → **Launch instances**: name, Ubuntu 24.04 AMI, `m7i-flex.large`, *Proceed without a key pair*.
-{{% /notice %}}
-
 ![EC2 settings](/images/5-Workshop/model/ec2-launch-basic.png)
 
 2. **Network settings → Edit**: VPC `contract-risk-vpc`, the public subnet, *Auto-assign public IP* = **Enable**, *Select existing security group* = `ContractRisk-Worker-SG`. **Configure storage**: 60 GiB **gp3**, **Encrypted**.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** EC2 → **Launch instances** → *Network settings* (VPC, subnet, `ContractRisk-Worker-SG`) and *Configure storage* 60 GiB gp3 encrypted.
-{{% /notice %}}
 
 ![EC2 network and storage](/images/5-Workshop/model/ec2-launch-network.png)
 
 3. **Advanced details**: *IAM instance profile* = `ContractRisk-EC2-Role` (the role from 5.3.1.2), *Metadata version* = **V2 only (token required)**, *Metadata response hop limit* = **2** → **Launch instance**.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** EC2 → **Launch instances** → *Advanced details*: *IAM instance profile* = `ContractRisk-EC2-Role`, *Metadata version* = V2 only, *Metadata response hop limit* = 2.
-{{% /notice %}}
-
 ![IMDSv2 and hop limit](/images/5-Workshop/5.5-Deploy-EC2/imds-settings.png)
 
 4. Wait for *Running* and *Status check* 2/2; the **Security** tab shows the role and the Security Group.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** EC2 console → **Instances** → `contract-risk-ec2`: *Instance state* = Running, *Status check* = 2/2, the **Security** tab shows the `ContractRisk-EC2-Role` IAM role and the `contract-risk-ec2-sg` Security Group.
-{{% /notice %}}
 
 ![EC2 instance](/images/5-Workshop/5.5-Deploy-EC2/ec2-instance.png)
 
@@ -52,9 +36,5 @@ models). Pick another instance type to match your cost estimate if needed.
 ```bash
 sudo su - ubuntu
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The browser Session Manager terminal after `sudo su - ubuntu` and `whoami`.
-{{% /notice %}}
 
 ![Session Manager connection](/images/5-Workshop/5.5-Deploy-EC2/session-manager.png)

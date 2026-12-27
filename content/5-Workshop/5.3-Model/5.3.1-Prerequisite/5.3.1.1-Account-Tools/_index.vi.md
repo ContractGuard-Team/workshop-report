@@ -37,10 +37,6 @@ aws --version
 jq --version
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Cửa sổ CloudShell đã mở, chạy xong lệnh `aws sts get-caller-identity` và `jq --version` (thấy Account ID).
-{{% /notice %}}
-
 ![AWS CloudShell](/images/5-Workshop/5.2-Prerequisite/cloudshell.png)
 
 Tạo file biến cho các lệnh kiểm tra trên terminal (CloudShell giữ thư mục home giữa các phiên):
@@ -75,10 +71,6 @@ Mỗi lần mở lại CloudShell, chạy `source ~/cr.env` trước khi làm ti
 | Tavily | API key (web search cho Agent 2/3) |
 | Langfuse Cloud | Một project, public key, secret key và region của project (EU/US/JP) |
 | GitHub | Quyền clone repository `contract-risk-management` |
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Ghép 1 ảnh gồm: trang API keys của Google AI Studio (che key), cluster Qdrant Cloud, project Supabase, API key Tavily và project Langfuse (che toàn bộ giá trị key).
-{{% /notice %}}
 
 ![Tài khoản dịch vụ ngoài](/images/5-Workshop/5.2-Prerequisite/external-accounts.png)
 

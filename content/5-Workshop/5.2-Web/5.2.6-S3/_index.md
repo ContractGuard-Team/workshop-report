@@ -20,10 +20,6 @@ The documents bucket holds contract files and results. The API decides every key
 
 1. **Amazon S3 → Create bucket** → *General purpose*, *Bucket name* = `contractguard-dev-documents-<ACCOUNT_ID>`, Singapore region; keep **Block all public access** on, *Default encryption* = SSE-S3 → **Create bucket**.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** S3 → **Create bucket**: the bucket name, *Block all public access* on, *Default encryption* = SSE-S3.
-{{% /notice %}}
-
 ![Creating the documents bucket](/images/5-Workshop/web/s3-create-bucket.png)
 
 2. Open the bucket → **Permissions → Bucket policy → Edit**, paste the policy that denies any non-HTTPS request (replace `<ACCOUNT_ID>`) → **Save changes**:
@@ -39,10 +35,6 @@ The documents bucket holds contract files and results. The API decides every key
   }]
 }
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** S3 console → bucket `contractguard-dev-documents-...` → **Permissions** tab: *Block all public access* = **On** and the `DenyInsecureTransport` bucket policy.
-{{% /notice %}}
 
 ![Web documents bucket](/images/5-Workshop/web/documents-bucket.png)
 

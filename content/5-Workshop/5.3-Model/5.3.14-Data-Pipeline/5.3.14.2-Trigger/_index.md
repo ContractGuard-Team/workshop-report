@@ -14,10 +14,6 @@ Each message on `contract-risk-data-update` is one collection run: the collector
 {"mode":"incremental"}
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** SQS → `contract-risk-data-update` → **Send and receive messages**: the `{"mode":"incremental"}` body and the success banner.
-{{% /notice %}}
-
 ![Sending the collection message](/images/5-Workshop/model/sqs-send-data-update.png)
 
 2. Follow the logs on EC2:
@@ -26,15 +22,7 @@ Each message on `contract-risk-data-update` is one collection run: the collector
 sudo journalctl -u contract-data-collector -u contract-data-processor -n 100 --no-pager
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** `journalctl` after sending `{"mode":"incremental"}`: run_id, number of documents processed, no error.
-{{% /notice %}}
-
 ![Log of one collection run](/images/5-Workshop/5.6-Data-pipeline/pipeline-logs.png)
-
-{{% notice tip %}}
-📸 **Screenshot to take:** Two images combined: the Supabase **Table Editor** showing rows in `legal_articles`; the Qdrant Cloud `legal_documents` collection with *Points count* > 0; optionally `aws s3 ls s3://<LEGAL_BUCKET>/legal/ --recursive | head`.
-{{% /notice %}}
 
 ![Legal data loaded](/images/5-Workshop/5.6-Data-pipeline/legal-data.png)
 

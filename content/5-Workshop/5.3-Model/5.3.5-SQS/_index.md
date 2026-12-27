@@ -20,25 +20,13 @@ worker loop forever.
 
 1. **Amazon SQS → Create queue** → *Standard*, *Name* = `contract-risk-analysis-requests-dlq`, *Encryption* = SSE-SQS → **Create queue**. Repeat for the other 3 DLQs (`...-analysis-results-dlq`, `...-chat-requests-dlq`, `...-data-update-dlq`).
 
-{{% notice tip %}}
-📸 **Screenshot to take:** SQS → **Create queue**: *Standard*, name `contract-risk-...-dlq`, *Encryption* = SSE-SQS.
-{{% /notice %}}
-
 ![Creating a DLQ](/images/5-Workshop/model/sqs-create-dlq.png)
 
 2. **Create queue** for each main queue in the table: the *Visibility timeout* from the table, *Receive message wait time* = 20 seconds, SSE-SQS, **Dead-letter queue** → *Enabled*, pick the matching DLQ, *Maximum receives* = **3** → **Create queue**.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Queue `contract-risk-analysis-requests` → **Dead-letter queue** tab: pointing to `...-dlq`, *Maximum receives* = 3; **Details** tab: *Visibility timeout* = 15 minutes.
-{{% /notice %}}
-
 ![DLQ configuration](/images/5-Workshop/5.4-Data-services/sqs-redrive.png)
 
 3. Open **Queues** filtered by `contract-risk`: 4 main queues and 4 `-dlq` queues.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** SQS console → **Queues** filtered by `contract-risk`: 4 main and 4 `-dlq` queues, *Encryption* = SSE-SQS.
-{{% /notice %}}
 
 ![Eight SQS queues](/images/5-Workshop/5.4-Data-services/sqs-queues.png)
 
@@ -63,10 +51,6 @@ The worker long-polls the request queue and sends progress/results to the result
 }
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** IAM → the `contract-risk-runtime` policy in **JSON** view: the `ConsumeDataUpdates` statement with the `contract-risk-data-update` queue ARN.
-{{% /notice %}}
-
 ![SQS IAM permission](/images/5-Workshop/model/sqs-iam-policy.png)
 
 2. Set up the connection with the SQS URLs: **on EC2**, write the queue URLs into `.env` (from each queue's **Details** tab, or built from the Account ID as below):
@@ -90,9 +74,5 @@ aws sqs get-queue-attributes \
   --region ap-southeast-1 \
   --no-cli-pager
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The EC2 terminal: the `get-queue-attributes` output with the queue's `QueueArn`, `ApproximateNumberOfMessages`, `VisibilityTimeout`, `RedrivePolicy`.
-{{% /notice %}}
 
 ![SQS connection test](/images/5-Workshop/model/sqs-connect-test.png)

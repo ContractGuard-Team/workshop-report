@@ -12,19 +12,11 @@ The `monitoring` container collects every service's events (contract content and
 
 1. Sign in to [cloud.langfuse.com](https://cloud.langfuse.com) (or `us.`/`jp.` by region) → **New project** → **Settings → API Keys → Create new API keys**, copy the *Public key* and *Secret key*.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Langfuse → project → **Settings → API Keys**: the new key pair (secret key hidden).
-{{% /notice %}}
-
 ![Langfuse project](/images/5-Workshop/model/langfuse-project.png)
 
 #### Connect monitoring to Langfuse
 
 1. Store the keys in the secret: **Secrets Manager** → `contract-risk/prod/api-keys` → **Retrieve secret value** → **Edit** → **Add row** for `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` (the project key pair) → **Save**. The `config` service hands them to the right service only.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** Secrets Manager → **Edit** secret: the new `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` rows (values hidden).
-{{% /notice %}}
 
 ![Adding keys to the secret](/images/5-Workshop/model/secret-add-langfuse.png)
 
@@ -39,9 +31,5 @@ read -rp "Langfuse public key: " LPK; read -rsp "Langfuse secret key: " LSK && e
 curl -s -u "$LPK:$LSK" "$LF_URL/api/public/projects" | python3 -c "import json,sys; print([p['name'] for p in json.load(sys.stdin)['data']])"
 unset LSK
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The EC2 terminal: the Langfuse project name printed from the API.
-{{% /notice %}}
 
 ![Langfuse connection](/images/5-Workshop/model/langfuse-connect-test.png)

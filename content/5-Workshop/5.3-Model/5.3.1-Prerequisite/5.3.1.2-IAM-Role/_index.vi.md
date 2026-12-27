@@ -10,17 +10,9 @@ EC2 không dùng access key: container lấy credential tạm của **instance r
 
 1. **IAM → Roles → Create role** → *Trusted entity type* = **AWS service**, *Use case* = **EC2** → **Next**.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** IAM → **Create role**: *AWS service* và *EC2* đã chọn.
-{{% /notice %}}
-
 ![Tạo role cho EC2](/images/5-Workshop/model/iam-create-role.png)
 
 2. Ô tìm kiếm policy gõ `AmazonSSMManagedInstanceCore`, tích chọn (cho Session Manager) → **Next** → *Role name* = `ContractRisk-EC2-Role` → **Create role**. Console tự tạo instance profile cùng tên.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** IAM → bước *Name, review, and create*: tên `ContractRisk-EC2-Role`, trust policy `ec2.amazonaws.com`, policy `AmazonSSMManagedInstanceCore`.
-{{% /notice %}}
 
 ![Đặt tên role](/images/5-Workshop/model/iam-role-name.png)
 
@@ -62,10 +54,6 @@ EC2 không dùng access key: container lấy credential tạm của **instance r
 }
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Mở inline policy `contract-risk-runtime` ở chế độ **JSON** (cuộn tới các Sid `ConsumeJobQueues`, `WriteJobOutputs`, `JobStateTables`).
-{{% /notice %}}
-
 ![Nội dung inline policy](/images/5-Workshop/5.3-Network-security/iam-policy-json.png)
 
 4. Tạo inline policy thứ hai `contract-risk-web-access` cho bucket và 4 queue của web (dùng ở 5.3.15):
@@ -96,17 +84,9 @@ EC2 không dùng access key: container lấy credential tạm của **instance r
 }
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** IAM console → **Roles** → `ContractRisk-EC2-Role` → tab **Permissions**: có thêm inline policy `contract-risk-web-access`; mở ở chế độ JSON thấy bucket và 4 queue `contractguard-dev-*`.
-{{% /notice %}}
-
 ![Policy truy cập tài nguyên web](/images/5-Workshop/model/connect-policy.png)
 
 5. Kiểm tra tab **Permissions** của role: 1 managed policy và 2 inline policy.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** IAM console → **Roles** → `ContractRisk-EC2-Role` → tab **Permissions**: `AmazonSSMManagedInstanceCore`, `contract-risk-runtime`, `contract-risk-web-access`.
-{{% /notice %}}
 
 ![IAM role của EC2](/images/5-Workshop/5.3-Network-security/iam-role.png)
 

@@ -30,16 +30,8 @@ deploy**; the web stack in 5.2.7 uses them and creates the API task role itself.
 npx --yes aws-cdk@2.1149.0 bootstrap
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The terminal after `cdk bootstrap`: the `✅ Environment aws://<ACCOUNT_ID>/ap-southeast-1 bootstrapped` line.
-{{% /notice %}}
-
 ![CDK bootstrap](/images/5-Workshop/web/cdk-bootstrap.png)
 
 2. Open **CloudFormation → Stacks**: the `CDKToolkit` stack is *CREATE_COMPLETE*. Open **IAM → Roles** filtered by `cdk-hnb659fds`: the 5 deploy, cfn-exec, file-publishing, image-publishing and lookup roles.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** IAM → **Roles** filtered by `cdk-hnb659fds`: the 5 roles created by bootstrap.
-{{% /notice %}}
 
 ![CDK roles](/images/5-Workshop/web/cdk-roles.png)

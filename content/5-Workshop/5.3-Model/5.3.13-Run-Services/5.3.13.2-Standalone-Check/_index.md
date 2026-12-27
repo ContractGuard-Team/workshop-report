@@ -15,10 +15,6 @@ docker compose up -d --no-deps --wait worker
 docker compose logs --tail 50 worker
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** `docker compose logs --tail 50 worker` after setting `WORKER_ENABLED=true`: the worker starts long-polling, no configuration error.
-{{% /notice %}}
-
 ![Worker polling](/images/5-Workshop/5.5-Deploy-EC2/worker-enabled.png)
 
 {{% notice info %}}
@@ -77,10 +73,6 @@ cd /opt/contract-risk-management
 docker compose logs -f --tail 20 worker langgraph agent-1 agent-2 agent-3
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** EC2 logs while the job runs: the worker taking the job, langgraph calling `agent_1` per chunk, then `agent_2`, `agent_3`, and the completion line.
-{{% /notice %}}
-
 ![Logs of the three agents](/images/5-Workshop/5.7-Testing/agents-logs.png)
 
 5. **Check progress in DynamoDB** (the contract's row is overwritten at each step; the web gets progress from the `progress` messages):
@@ -95,10 +87,6 @@ aws dynamodb get-item --table-name contract-risk-jobs \
 aws dynamodb get-item --table-name contract-risk-job-events \
   --key "{\"job_id\":{\"S\":\"$JOB_ID\"},\"event_id\":{\"S\":\"outcome\"}}" --output json
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The `get-item` output: `location`/`stage` (e.g. `agent_2_risk_scoring...`) and increasing `progress`; add the `outcome` row = `completed` after the job ends.
-{{% /notice %}}
 
 ![Progress in DynamoDB](/images/5-Workshop/5.7-Testing/dynamodb-progress.png)
 

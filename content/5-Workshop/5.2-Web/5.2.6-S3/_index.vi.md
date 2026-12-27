@@ -19,10 +19,6 @@ Bucket tài liệu giữ file hợp đồng và kết quả. API quyết định
 
 1. **Amazon S3 → Create bucket** → *General purpose*, *Bucket name* = `contractguard-dev-documents-<ACCOUNT_ID>`, region Singapore; giữ **Block all public access** bật, *Default encryption* = SSE-S3 → **Create bucket**.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** S3 → **Create bucket**: tên bucket, *Block all public access* đang bật, *Default encryption* = SSE-S3.
-{{% /notice %}}
-
 ![Tạo bucket tài liệu](/images/5-Workshop/web/s3-create-bucket.png)
 
 2. Mở bucket → **Permissions → Bucket policy → Edit**, dán policy chặn mọi request không dùng HTTPS (thay `<ACCOUNT_ID>`) → **Save changes**:
@@ -38,10 +34,6 @@ Bucket tài liệu giữ file hợp đồng và kết quả. API quyết định
   }]
 }
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** S3 console → bucket `contractguard-dev-documents-...` → tab **Permissions**: *Block all public access* = **On** và bucket policy `DenyInsecureTransport`.
-{{% /notice %}}
 
 ![Bucket tài liệu của web](/images/5-Workshop/web/documents-bucket.png)
 
