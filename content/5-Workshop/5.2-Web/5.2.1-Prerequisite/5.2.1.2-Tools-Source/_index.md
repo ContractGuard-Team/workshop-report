@@ -39,10 +39,6 @@ aws --version              # aws-cli/2.x
 npx --yes aws-cdk@2.1149.0 --version
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Terminal/Git Bash after the tool checks and `aws sts get-caller-identity` (hide the Account ID if you prefer).
-{{% /notice %}}
-
 ![Tool versions](/images/5-Workshop/web/tools-versions.png)
 
 #### External accounts
@@ -64,9 +60,5 @@ cd ContractGuard
 ```
 
 2. Open the `ContractGuard` folder in VS Code. In `infra/cdk/Program.cs` replace the original Account ID (the 12 digits on the two `Account = "..."` lines) with yours. In `infra/cdk/AppStack.cs` replace the Account ID in the `DevBucket` and `DevQueuePrefix` constants and set `EmailSender` to the sender address you will verify in 5.2.3. Save, do not commit.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** VS Code → **Source Control**: the diff of `Program.cs` and `AppStack.cs` with your Account ID and email (hide the Account ID if you prefer).
-{{% /notice %}}
 
 ![Editing the CDK source](/images/5-Workshop/web/cdk-source-edit.png)

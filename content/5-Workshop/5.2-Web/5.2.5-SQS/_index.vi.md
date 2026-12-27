@@ -19,25 +19,13 @@ pre: " <b> 5.2.5. </b> "
 
 1. **Amazon SQS → Create queue** → *Standard* → *Name* = `contractguard-dev-analysis-requests-dlq`, để mặc định, *Encryption* = **SSE-SQS** → **Create queue**. Làm lại cho 3 DLQ còn lại trong bảng.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SQS → **Create queue**: loại *Standard*, tên `...-dlq`, mục *Encryption* = SSE-SQS.
-{{% /notice %}}
-
 ![Tạo DLQ](/images/5-Workshop/web/sqs-create-dlq.png)
 
 2. **Create queue** cho `contractguard-dev-analysis-requests`: *Visibility timeout* = **15 minutes**, *Receive message wait time* = **20 seconds**, *Encryption* = SSE-SQS; mục **Dead-letter queue** → *Enabled*, chọn `...-analysis-requests-dlq`, *Maximum receives* = **3** → **Create queue**. Làm lại cho 3 queue còn lại với visibility timeout theo bảng.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SQS → **Create queue** của queue chính: *Visibility timeout* 15 phút, mục **Dead-letter queue** trỏ tới `...-dlq`, *Maximum receives* = 3.
-{{% /notice %}}
-
 ![Tạo queue chính](/images/5-Workshop/web/sqs-create-main.png)
 
 3. Mở **Queues**, lọc `contractguard-dev`: đủ 8 queue, cột *Encryption* = SSE-SQS.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SQS console → **Queues**, lọc `contractguard-dev`: 4 queue chính và 4 queue `-dlq`, cột *Encryption* = SSE-SQS.
-{{% /notice %}}
 
 ![Tám queue SQS của web](/images/5-Workshop/web/web-queues.png)
 

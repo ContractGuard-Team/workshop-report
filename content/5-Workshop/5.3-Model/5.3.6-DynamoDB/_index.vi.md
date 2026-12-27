@@ -16,17 +16,9 @@ và ghi bằng transaction có điều kiện để owner cũ không ghi đè ow
 
 1. **DynamoDB → Tables → Create table**: *Table name* = `contract-risk-jobs`, *Partition key* = `job_id` (String), *Table settings* = **Customize** → *Capacity mode* = **On-demand** → **Create table**.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** DynamoDB → **Create table**: tên bảng, partition key `job_id` (String), *Capacity mode* = On-demand.
-{{% /notice %}}
-
 ![Tạo bảng DynamoDB](/images/5-Workshop/model/dynamodb-create.png)
 
 2. Tạo bảng thứ hai `contract-risk-job-events`: *Partition key* = `job_id` (String), *Sort key* = `event_id` (String), On-demand.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** DynamoDB console → **Tables**: `contract-risk-jobs` (partition key `job_id`) và `contract-risk-job-events` (partition key `job_id`, sort key `event_id`), *Capacity mode* = On-demand, trạng thái **Active**.
-{{% /notice %}}
 
 ![Hai bảng DynamoDB](/images/5-Workshop/5.4-Data-services/dynamodb-tables.png)
 
@@ -46,9 +38,5 @@ for T in contract-risk-jobs contract-risk-job-events; do
 done
 aws dynamodb scan --table-name contract-risk-jobs --max-items 1 || echo "scan denied: not in the role, as designed"
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal EC2: hai bảng *ACTIVE* với key `job_id` (+ `event_id`), và lỗi `AccessDenied` của lệnh `scan`.
-{{% /notice %}}
 
 ![Kết nối DynamoDB từ EC2](/images/5-Workshop/model/dynamodb-connect-test.png)

@@ -14,10 +14,6 @@ SSE-S3 encryption (the default) and reject any request that does not use HTTPS.
 
 1. **S3 → Create bucket**: `contract-risk-docs-<ACCOUNT_ID>`, Singapore region, keep **Block all public access** on, *Default encryption* = SSE-S3 → **Create bucket**. Repeat for `contract-risk-legal-<ACCOUNT_ID>`.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** S3 console → **Buckets**: the `contract-risk-docs-...` and `contract-risk-legal-...` buckets in Asia Pacific (Singapore).
-{{% /notice %}}
-
 ![Two S3 buckets](/images/5-Workshop/5.4-Data-services/s3-buckets.png)
 
 2. For each bucket: **Permissions → Bucket policy → Edit**, paste the policy that denies non-HTTPS requests (replace `<BUCKET>` with the bucket name) → **Save changes**:
@@ -33,17 +29,9 @@ SSE-S3 encryption (the default) and reject any request that does not use HTTPS.
 }
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Bucket `contract-risk-docs-...` → **Permissions** tab: *Block all public access* = **On** and the `DenyInsecureTransport` bucket policy.
-{{% /notice %}}
-
 ![Block public access](/images/5-Workshop/5.4-Data-services/s3-block-public.png)
 
 3. (Cost optimisation) bucket `contract-risk-docs-...` → **Management → Create lifecycle rule**: *Name* = `expire-quarantine`, *Prefix* = `quarantine/`, *Expire current versions of objects* after **7** days → **Create rule**.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** S3 console → `contract-risk-docs-...` → **Management** → *Lifecycle rules*: rule `expire-quarantine`, prefix `quarantine/`, 7 days.
-{{% /notice %}}
 
 ![Lifecycle rule](/images/5-Workshop/model/s3-lifecycle.png)
 
@@ -65,18 +53,10 @@ set_env DATA_S3_BUCKET "contract-risk-legal-$ACCOUNT_ID"
 set_env DATA_S3_PREFIX legal
 ```
 
-2. Check the connection of the **web S3** to the **worker** and **MCP**: the worker reads the `quarantine/` file and the `request.json` ticket and writes `clean/` and `extraction.json`; MCP (the `partner_document` tool) reads the job's original document. Capture it once the services run (5.3.13) and the worker points at the web bucket (5.3.15).
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The check that the worker and MCP reach the documents bucket (e.g. `docker compose exec -T worker python -m workers --check-config` with no error and an MCP `partner_document` log line reading the file), with the bucket in the S3 console.
-{{% /notice %}}
+2. Check the connection of the **web S3** to the **worker** and **MCP**: the worker reads the `quarantine/` file and the `request.json` ticket and writes `clean/` and `extraction.json`; MCP (the `partner_document` tool) reads the job's original document.
 
 ![Web S3 connected to the worker and MCP](/images/5-Workshop/model/s3-web-worker-mcp.png)
 
 3. Check the connection of the **model S3** (`contract-risk-legal-*`) to **MCP**: MCP lists and reads the original legal texts through the read-only `s3_list_objects`/`s3_get_object` tools.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The `deploy.sh` log with the `MCP S3 read-only access OK` line (preflight from the `mcp` container), with the `contract-risk-legal-...` bucket in the S3 console.
-{{% /notice %}}
 
 ![Model S3 connected to MCP](/images/5-Workshop/model/s3-legal-mcp.png)

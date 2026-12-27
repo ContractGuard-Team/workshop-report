@@ -20,10 +20,6 @@ Browser ─► S3 contractguard-dev-documents-* (quarantine/) ◄─► worker (
 
 1. Clear old requests (if you tried an upload before the model ran): **SQS** → `contractguard-dev-analysis-requests` → **Purge** → type `purge` → **Purge**.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** SQS console → `contractguard-dev-analysis-requests`: *Messages available* = 0 after the purge.
-{{% /notice %}}
-
 ![Old messages cleared](/images/5-Workshop/model/purge-queue.png)
 
 2. **On EC2**, check the role reaches the web's resources (the `contract-risk-web-access` policy, 5.3.1.2):
@@ -54,9 +50,5 @@ docker compose up -d --wait
 docker compose exec -T worker python -m workers --check-config
 docker compose logs --tail 30 worker
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The EC2 terminal: `web bucket reachable`, the 3 web queue counts, the `grep` output with the 4 `contractguard-dev-*` URLs and the web bucket, `--check-config` with no error.
-{{% /notice %}}
 
 ![Worker pointing at the web resources](/images/5-Workshop/model/worker-web-config.png)

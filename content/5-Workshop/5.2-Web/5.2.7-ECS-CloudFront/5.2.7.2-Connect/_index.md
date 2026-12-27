@@ -21,26 +21,14 @@ The CloudFront URL only exists after the deploy, so these two connections are ma
 ]
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** S3 console → bucket `contractguard-dev-documents-...` → **Permissions** → *Cross-origin resource sharing (CORS)*: `AllowedOrigins` is the CloudFront URL, methods POST/GET/HEAD.
-{{% /notice %}}
-
 ![Documents bucket CORS](/images/5-Workshop/web/s3-cors.png)
 
 2. **Google Cloud Console → APIs & Services → Credentials** → client `contractguard-lab-web` → *Authorized redirect URIs* → **Add URI** = `<AppUrl>/api/v1/auth/google/callback` → **Save**.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** Google Cloud Console → client `contractguard-lab-web`: *Authorized redirect URIs* lists `https://<id>.cloudfront.net/api/v1/auth/google/callback`.
-{{% /notice %}}
 
 ![Google redirect URI](/images/5-Workshop/web/google-redirect-uri.png)
 
 3. Check the API behind the ALB: **EC2 → Target Groups** → the stack's target group → **Targets** tab: 1 *healthy* target.
 
 4. Open `AppUrl` in a browser: the ContractGuard home page loads over HTTPS and **Sign up** works.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The browser on `https://<id>.cloudfront.net`: the ContractGuard home page, with the HTTPS padlock in the address bar.
-{{% /notice %}}
 
 ![Web home page on CloudFront](/images/5-Workshop/web/app-landing.png)

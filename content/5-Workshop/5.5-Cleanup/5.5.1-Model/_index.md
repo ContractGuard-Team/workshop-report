@@ -14,17 +14,9 @@ sudo systemctl disable --now contract-data-collector contract-data-processor
 docker compose down
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The EC2 terminal: `systemctl disable --now` of both services and `docker compose down` (containers *Removed*).
-{{% /notice %}}
-
 ![Stopping the services on EC2](/images/5-Workshop/model/compose-down.png)
 
 2. **CloudWatch → Alarms**: select the 4 `contract-risk-*` alarms → **Actions → Delete**.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** CloudWatch → the **Delete alarms** dialog with the 4 `contract-risk-*` alarms.
-{{% /notice %}}
 
 ![Deleting alarms](/images/5-Workshop/model/alarms-delete.png)
 
@@ -38,10 +30,6 @@ docker compose down
 
 7. **DynamoDB → Tables**: select the 2 `contract-risk-*` tables → **Delete** → type `confirm`.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** A collage of the delete dialogs: EC2 *Terminate*, *Delete VPC*, *Delete bucket*, *Delete queue*, *Delete tables*.
-{{% /notice %}}
-
 ![Resources cleaned up](/images/5-Workshop/5.10-Cleanup/cleanup-verify.png)
 
 8. **Secrets Manager** → `contract-risk/prod/api-keys` → **Actions → Delete secret** → *Waiting period* = 7 days (the console minimum) → **Schedule deletion**. To delete at once, run the command below in CloudShell:
@@ -50,17 +38,9 @@ docker compose down
 aws secretsmanager delete-secret --secret-id contract-risk/prod/api-keys --force-delete-without-recovery
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Secrets Manager → the **Delete secret** dialog with the *Waiting period*.
-{{% /notice %}}
-
 ![Deleting the secret](/images/5-Workshop/model/secret-delete.png)
 
 9. **IAM → Roles** → `ContractRisk-EC2-Role` → **Delete** → type the role name: its inline policies and instance profile go with it.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** IAM → the **Delete role** dialog for `ContractRisk-EC2-Role`.
-{{% /notice %}}
 
 ![Deleting the IAM role](/images/5-Workshop/model/iam-role-delete.png)
 

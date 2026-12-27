@@ -12,10 +12,6 @@ The three agents call Google Gemini (`gemini-3.5-flash-lite`) over REST. The Gem
 
 1. Open [Google AI Studio](https://aistudio.google.com) → **Get API key** → **Create API key**, pick a Google Cloud project. Copy the key (paste it only into the command below).
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Google AI Studio → **API keys**: the new key (value hidden).
-{{% /notice %}}
-
 ![Gemini API key](/images/5-Workshop/model/gemini-key.png)
 
 #### Connect the agents to Gemini
@@ -96,9 +92,5 @@ except Exception as e:
 '
 done
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The EC2 terminal: `Gemini model endpoint: 200` and the `1` from `grep -c` (key not shown).
-{{% /notice %}}
 
 ![Gemini connection](/images/5-Workshop/model/gemini-connect-test.png)

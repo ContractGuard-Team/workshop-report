@@ -19,25 +19,13 @@ Message nhận quá 3 lần chưa xóa được sẽ chuyển sang DLQ, để m�
 
 1. **Amazon SQS → Create queue** → *Standard*, *Name* = `contract-risk-analysis-requests-dlq`, *Encryption* = SSE-SQS → **Create queue**. Làm lại cho 3 DLQ còn lại (`...-analysis-results-dlq`, `...-chat-requests-dlq`, `...-data-update-dlq`).
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SQS → **Create queue**: loại *Standard*, tên `contract-risk-...-dlq`, *Encryption* = SSE-SQS.
-{{% /notice %}}
-
 ![Tạo DLQ](/images/5-Workshop/model/sqs-create-dlq.png)
 
 2. **Create queue** cho từng queue chính theo bảng: *Visibility timeout* như bảng, *Receive message wait time* = 20 giây, SSE-SQS, mục **Dead-letter queue** → *Enabled*, chọn DLQ tương ứng, *Maximum receives* = **3** → **Create queue**.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Mở queue `contract-risk-analysis-requests` → tab **Dead-letter queue**: trỏ tới `...-dlq`, *Maximum receives* = 3; tab **Details**: *Visibility timeout* = 15 phút.
-{{% /notice %}}
-
 ![Cấu hình DLQ](/images/5-Workshop/5.4-Data-services/sqs-redrive.png)
 
 3. Mở **Queues**, lọc `contract-risk`: 4 queue chính và 4 queue `-dlq`.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SQS console → **Queues**, lọc `contract-risk`: 4 queue chính và 4 queue `-dlq`, cột *Encryption* = SSE-SQS.
-{{% /notice %}}
 
 ![Tám queue SQS](/images/5-Workshop/5.4-Data-services/sqs-queues.png)
 
@@ -62,10 +50,6 @@ Worker long-poll queue yêu cầu và gửi tiến độ/kết quả vào queue 
 }
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** IAM → policy `contract-risk-runtime` ở chế độ **JSON**: statement `ConsumeDataUpdates` với ARN của queue `contract-risk-data-update`.
-{{% /notice %}}
-
 ![Quyền IAM cho SQS](/images/5-Workshop/model/sqs-iam-policy.png)
 
 2. Thiết lập kết nối với URL của SQS: **trên EC2**, ghi URL các queue vào `.env` (URL lấy ở tab **Details** của queue, hoặc dựng từ Account ID như dưới):
@@ -89,9 +73,5 @@ aws sqs get-queue-attributes \
   --region ap-southeast-1 \
   --no-cli-pager
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal EC2: kết quả `get-queue-attributes` có `QueueArn`, `ApproximateNumberOfMessages`, `VisibilityTimeout`, `RedrivePolicy` của queue.
-{{% /notice %}}
 
 ![Kiểm thử kết nối SQS](/images/5-Workshop/model/sqs-connect-test.png)

@@ -6,31 +6,25 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-{{% notice info %}}
-✏️ **Cần điền** hai link dưới. URL CloudFront chỉ sống khi stack còn chạy, nên **video là minh chứng bắt buộc**; link web là bổ
-sung. Theo quy định FCAJ, không có demo sản phẩm thì mục Demo nhận 0 điểm.
-{{% /notice %}}
-
 | Minh chứng | Link |
 | --- | --- |
-| 🌐 **Web ContractGuard đang chạy** | `https://d14vjnvqmaba35.cloudfront.net` |
 | 🎬 Video demo phần Web | https://drive.google.com/drive/folders/12ivvaOez5WLkLUE4XYDcFWIr9Bj5g8ud |
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Trình duyệt mở `https://<id>.cloudfront.net`: trang chủ ContractGuard, thanh địa chỉ có biểu tượng khóa HTTPS.
-{{% /notice %}}
+![Trang chủ web ContractGuard trên CloudFront](/images/5-Workshop/5.8-Demo/web-landing.jpg)
 
-![Web ContractGuard đang chạy](/images/5-Workshop/web/app-landing.png)
+#### Nội dung video demo
 
-#### Kịch bản quay video (7–9 phút)
-
-Quay bằng OBS Studio hoặc Xbox Game Bar (`Win + G`), tối thiểu 1080p, che mọi key, token, mật khẩu và Account ID.
-
-| Thời lượng | Nội dung cần quay |
+| Thời gian | Nội dung |
 | --- | --- |
-| 0:00–0:45 | Sơ đồ kiến trúc, luồng web → SQS → worker → 3 agent → S3/SQS → web |
-| 0:45–1:45 | AWS Console phần Web: stack CloudFormation, ECS service 1/1 task, target group *healthy*, CloudFront |
-| 1:45–2:30 | AWS Console phần Model: EC2, Security Group không có inbound, VPC Endpoint, IAM role, `docker compose ps` 9 service healthy |
-| 2:30–5:00 | Trình duyệt: đăng ký, đăng nhập, upload hợp đồng mẫu, các bước tiến độ, kết quả thật (điểm, rủi ro, trích dẫn, đề xuất), chatbot, xuất báo cáo PDF |
-| 5:00–6:30 | Log agent trên EC2, CloudWatch Logs Insights, dòng DynamoDB, trace Langfuse, danh sách alarm |
-| 6:30–7:30 | Một kịch bản lỗi: hủy phân tích, vòng lặp đăng nhập trả 429, hoặc message vào DLQ |
+| 0:00–0:36 | Đăng ký tài khoản, xác thực email và đăng nhập thành công |
+| 0:37–0:54 | Thiết lập quyền quản trị |
+| 0:55–1:32 | Upload hợp đồng và thiết lập ngữ cảnh |
+| 1:33–1:45 | Xử lý hợp đồng |
+| 1:46–2:15 | Kiểm tra kết quả đã xử lý |
+| 2:16–2:54 | Sử dụng chatbot |
+| 2:55–3:19 | Xem checklist, nhật ký và phiên bản |
+| 3:20–3:49 | Bổ sung phiên bản khác của hợp đồng |
+| 3:50–3:59 | Tải lên phiên bản mới của hợp đồng đã chỉnh sửa, ngay trong cùng dự án |
+| 4:00–4:59 | Xuất báo cáo ra file riêng: hợp đồng đã đánh giá kèm kết quả đánh giá |
+| 5:00–5:24 | Thay đổi trạng thái hợp đồng: xác nhận duyệt hoặc không duyệt bằng quyền quản trị |
+| 5:25–6:00 | Xóa và khôi phục hợp đồng |

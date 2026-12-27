@@ -22,10 +22,6 @@ openssl rand -hex 32   # MCP_API_TOKEN
 
 2. **Secrets Manager → Store a new secret** → *Other type of secret* → **Key/value** tab: the `INTERNAL_API_TOKEN` and `MCP_API_TOKEN` rows with the two tokens → **Next** → *Secret name* = `contract-risk/prod/api-keys` → **Next** → **Store**.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Secrets Manager → **Store a new secret**: the *Key/value* tab with the `INTERNAL_API_TOKEN` and `MCP_API_TOKEN` rows (values hidden), name `contract-risk/prod/api-keys`.
-{{% /notice %}}
-
 ![Creating the api-keys secret](/images/5-Workshop/model/secret-api-keys-create.png)
 
 #### Connect the config service to Secrets Manager
@@ -43,9 +39,5 @@ python3 -c "import json,sys; print(sorted(json.load(sys.stdin)))" <<< \
 ```
 
 For now you see `INTERNAL_API_TOKEN` and `MCP_API_TOKEN`; after the Supabase, Qdrant, Tavily and Langfuse sections there are 10.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The EC2 terminal: the key-name list `['INTERNAL_API_TOKEN', 'MCP_API_TOKEN']` (no value).
-{{% /notice %}}
 
 ![Reading the secret from EC2](/images/5-Workshop/model/secrets-connect-test.png)

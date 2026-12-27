@@ -14,10 +14,6 @@ Mỗi message vào `contract-risk-data-update` là một lượt thu thập: col
 {"mode":"incremental"}
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** SQS → `contract-risk-data-update` → **Send and receive messages**: body `{"mode":"incremental"}` và thông báo gửi thành công.
-{{% /notice %}}
-
 ![Gửi message thu thập](/images/5-Workshop/model/sqs-send-data-update.png)
 
 2. Theo dõi log trên EC2:
@@ -26,15 +22,7 @@ Mỗi message vào `contract-risk-data-update` là một lượt thu thập: col
 sudo journalctl -u contract-data-collector -u contract-data-processor -n 100 --no-pager
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** `journalctl` sau khi gửi message `{"mode":"incremental"}`: thấy run_id, số văn bản đã xử lý, không có lỗi.
-{{% /notice %}}
-
 ![Log một lượt thu thập](/images/5-Workshop/5.6-Data-pipeline/pipeline-logs.png)
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Ghép 2 ảnh: Supabase **Table Editor** bảng `legal_articles` có dòng; Qdrant Cloud collection `legal_documents` có *Points count* > 0; có thể thêm `aws s3 ls s3://<LEGAL_BUCKET>/legal/ --recursive | head`.
-{{% /notice %}}
 
 ![Dữ liệu pháp luật đã nạp](/images/5-Workshop/5.6-Data-pipeline/legal-data.png)
 

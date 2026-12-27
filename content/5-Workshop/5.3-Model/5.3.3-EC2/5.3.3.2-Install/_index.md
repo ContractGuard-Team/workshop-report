@@ -25,10 +25,6 @@ sudo usermod -aG docker ubuntu
 exit   # exit, then run "sudo su - ubuntu" again to pick up the docker group
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The Session Manager terminal at the end of the install: `docker-ce`, `docker-compose-plugin` and `aws-cli` installed with no error.
-{{% /notice %}}
-
 ![Installing Docker on EC2](/images/5-Workshop/model/docker-install.png)
 
 2. Check the tools and clone the repository into `/opt` (the data pipeline runs with `ProtectHome=true`, so it cannot
@@ -41,10 +37,6 @@ sudo install -d -m 755 -o ubuntu -g ubuntu /opt/contract-risk-management
 git clone https://github.com/<ORG>/contract-risk-management.git /opt/contract-risk-management
 cd /opt/contract-risk-management && git rev-parse --short HEAD
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The Session Manager terminal after `docker version && docker compose version && aws sts get-caller-identity`: Compose ≥ 2.24 and an `Arn` containing `assumed-role/ContractRisk-EC2-Role`.
-{{% /notice %}}
 
 ![Docker installed](/images/5-Workshop/5.5-Deploy-EC2/docker-installed.png)
 
@@ -80,9 +72,5 @@ python3.12 -m venv .venv312
 .venv312/bin/python scripts/download_models.py
 chmod -R a+rX models && du -sh models
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The `du -sh models` output after `download_models.py` finishes (about 3.3 GB).
-{{% /notice %}}
 
 ![Models downloaded](/images/5-Workshop/5.5-Deploy-EC2/models-downloaded.png)

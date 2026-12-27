@@ -21,10 +21,6 @@ openssl rand -hex 32   # MCP_API_TOKEN
 
 2. **Secrets Manager → Store a new secret** → *Other type of secret* → tab **Key/value**: dòng `INTERNAL_API_TOKEN` và `MCP_API_TOKEN` với hai token vừa sinh → **Next** → *Secret name* = `contract-risk/prod/api-keys` → **Next** → **Store**.
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Secrets Manager → **Store a new secret**: tab *Key/value* với 2 dòng `INTERNAL_API_TOKEN`, `MCP_API_TOKEN` (che giá trị), tên `contract-risk/prod/api-keys`.
-{{% /notice %}}
-
 ![Tạo secret api-keys](/images/5-Workshop/model/secret-api-keys-create.png)
 
 #### Kết nối service config với Secrets Manager
@@ -42,9 +38,5 @@ python3 -c "import json,sys; print(sorted(json.load(sys.stdin)))" <<< \
 ```
 
 Lúc này thấy `INTERNAL_API_TOKEN`, `MCP_API_TOKEN`; sau các mục Supabase, Qdrant, Tavily, Langfuse sẽ đủ 10 khóa.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal EC2: danh sách tên khóa `['INTERNAL_API_TOKEN', 'MCP_API_TOKEN']` (không có giá trị).
-{{% /notice %}}
 
 ![Đọc secret từ EC2](/images/5-Workshop/model/secrets-connect-test.png)

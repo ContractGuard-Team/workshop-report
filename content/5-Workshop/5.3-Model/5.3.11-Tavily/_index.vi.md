@@ -12,19 +12,11 @@ Agent 2/3 dùng Tavily (`web_search` qua MCP) khi kho pháp luật chưa đủ b
 
 1. Đăng nhập [app.tavily.com](https://app.tavily.com) → **API Keys** → copy key mặc định (gói Free đủ cho bài lab).
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Tavily dashboard → **API Keys** (che key) và hạn mức còn lại.
-{{% /notice %}}
-
 ![API key Tavily](/images/5-Workshop/model/tavily-key.png)
 
 #### Kết nối MCP với Tavily
 
 1. Lưu key vào secret: **Secrets Manager** → `contract-risk/prod/api-keys` → **Retrieve secret value** → **Edit** → **Add row** cho `TAVILY_API_KEY` (key Tavily) → **Save**. Service `config` sẽ cấp các khóa này cho đúng service cần dùng.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Secrets Manager → **Edit** secret: các dòng mới `TAVILY_API_KEY` (che giá trị).
-{{% /notice %}}
 
 ![Thêm khóa vào secret](/images/5-Workshop/model/secret-add-tavily.png)
 
@@ -83,9 +75,5 @@ except Exception as e:
     sys.exit("Connection FAILED: " + type(e).__name__)
 '
 ```
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal EC2: danh sách 2 tiêu đề kết quả tìm kiếm.
-{{% /notice %}}
 
 ![Kết nối Tavily](/images/5-Workshop/model/tavily-connect-test.png)

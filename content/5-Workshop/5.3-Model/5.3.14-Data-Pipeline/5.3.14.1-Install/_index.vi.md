@@ -21,8 +21,4 @@ sudo systemctl start contract-data-processor contract-data-collector
 sudo systemctl status contract-data-collector contract-data-processor --no-pager
 ```
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Kết quả `systemctl status` của `contract-data-collector` và `contract-data-processor`: *active (running)*.
-{{% /notice %}}
-
 ![Hai service systemd](/images/5-Workshop/5.6-Data-pipeline/pipeline-services.png)

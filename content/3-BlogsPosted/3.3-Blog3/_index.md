@@ -12,7 +12,7 @@ pre: " <b> 3.3. </b> "
 
 # [AWS Serverless Architecture]
 
-&emsp; **Post link:** [https://www.facebook.com/share/p/16SMvUeV18i/?]
+&emsp; **Post link:** [https://www.facebook.com/groups/awsstudygroupfcj/permalink/2353172765447682/]
 
 &emsp; **Published on:** [11/29/2026]
 

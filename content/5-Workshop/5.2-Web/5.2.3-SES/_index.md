@@ -12,17 +12,9 @@ The API sends verification, password reset and invitation emails through SES. A 
 
 1. **Amazon SES → Configuration → Identities → Create identity** → *Email address* → enter the sender (the `EmailSender` from 5.2.1.2) → **Create identity**. Repeat for the test user email.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** SES → **Create identity**: *Email address* selected, the email filled in.
-{{% /notice %}}
-
 ![Creating an SES identity](/images/5-Workshop/web/ses-create-identity.png)
 
 2. Open each mailbox and click the *Email Address Verification Request* link. Back in **Identities**, both show *Identity status* = **Verified**.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** Amazon SES console → **Identities**: both email addresses with *Identity status* = **Verified**.
-{{% /notice %}}
 
 ![Verified SES identities](/images/5-Workshop/web/ses-identities.png)
 

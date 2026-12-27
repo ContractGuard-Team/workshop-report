@@ -12,7 +12,7 @@ pre: " <b> 3.1. </b> "
 
 # [Amazon Web Services (AWS) Lambda – Serverless Computing]
 
-&emsp; **Post link:** [https://www.facebook.com/groups/awsstudygroupfcj]
+&emsp; **Post link:** [https://www.facebook.com/groups/awsstudygroupfcj/permalink/2352167218881570/]
 
 &emsp; **Published on:** [11/28/2026]
 

@@ -10,17 +10,9 @@ EC2 uses no access key: containers get the **instance role**'s temporary credent
 
 1. **IAM → Roles → Create role** → *Trusted entity type* = **AWS service**, *Use case* = **EC2** → **Next**.
 
-{{% notice tip %}}
-📸 **Screenshot to take:** IAM → **Create role**: *AWS service* and *EC2* selected.
-{{% /notice %}}
-
 ![Creating the EC2 role](/images/5-Workshop/model/iam-create-role.png)
 
 2. Search the policies for `AmazonSSMManagedInstanceCore` and tick it (for Session Manager) → **Next** → *Role name* = `ContractRisk-EC2-Role` → **Create role**. The console creates the instance profile with the same name.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** IAM → *Name, review, and create*: the `ContractRisk-EC2-Role` name, the `ec2.amazonaws.com` trust policy, the `AmazonSSMManagedInstanceCore` policy.
-{{% /notice %}}
 
 ![Naming the role](/images/5-Workshop/model/iam-role-name.png)
 
@@ -62,10 +54,6 @@ EC2 uses no access key: containers get the **instance role**'s temporary credent
 }
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The `contract-risk-runtime` inline policy in **JSON** view (scroll to the `ConsumeJobQueues`, `WriteJobOutputs`, `JobStateTables` Sids).
-{{% /notice %}}
-
 ![Inline policy content](/images/5-Workshop/5.3-Network-security/iam-policy-json.png)
 
 4. Create a second inline policy, `contract-risk-web-access`, for the web's bucket and 4 queues (used in 5.3.15):
@@ -96,17 +84,9 @@ EC2 uses no access key: containers get the **instance role**'s temporary credent
 }
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** IAM console → **Roles** → `ContractRisk-EC2-Role` → **Permissions** tab: the extra `contract-risk-web-access` inline policy; in JSON view it lists the bucket and the 4 `contractguard-dev-*` queues.
-{{% /notice %}}
-
 ![Web resource access policy](/images/5-Workshop/model/connect-policy.png)
 
 5. Check the role's **Permissions** tab: 1 managed policy and 2 inline policies.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** IAM console → **Roles** → `ContractRisk-EC2-Role` → **Permissions** tab: `AmazonSSMManagedInstanceCore`, `contract-risk-runtime`, `contract-risk-web-access`.
-{{% /notice %}}
 
 ![EC2 IAM role](/images/5-Workshop/5.3-Network-security/iam-role.png)
 

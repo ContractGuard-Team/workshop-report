@@ -23,10 +23,6 @@ Máy Mac chip Apple: thêm `--platform linux/amd64` vào cả `docker build` và
 cho `linux-x64`).
 {{% /notice %}}
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Terminal sau lệnh `docker run ... contractguard-migrate`: các dòng *Applying migration* và *Done* (không lộ chuỗi kết nối).
-{{% /notice %}}
-
 ![Chạy migration](/images/5-Workshop/web/supabase-migration-run.png)
 
 2. Kiểm tra: Supabase → **Table Editor** → chọn schema **`app`**: có các bảng `user_account`, `organization`,
@@ -37,16 +33,8 @@ Không thêm schema `app` vào **Settings → Data API → Exposed schemas**. B�
 PostgreSQL; Data API của Supabase (phần B dùng) chỉ mở các bảng pháp luật trong `public`.
 {{% /notice %}}
 
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Supabase **Table Editor** đang chọn schema `app`: danh sách bảng `user_account`, `contract`, `analysis_run`, `clause`, `finding`...
-{{% /notice %}}
-
 ![Migration database của web](/images/5-Workshop/web/supabase-app-schema.png)
 
 3. Lưu chuỗi kết nối cho API: **Secrets Manager → Store a new secret** → *Other type of secret* → tab **Plaintext**, dán chuỗi kết nối ở 5.2.2.1 → **Next** → *Secret name* = `contractguard/staging-aws/database` → **Next** → **Store**. ECS inject secret này vào biến `Database__ConnectionString` của API.
-
-{{% notice tip %}}
-📸 **Ảnh cần chụp:** Secrets Manager → **Store a new secret**: tab *Plaintext* (che chuỗi kết nối) và tên `contractguard/staging-aws/database`.
-{{% /notice %}}
 
 ![Secret database](/images/5-Workshop/web/secret-database.png)

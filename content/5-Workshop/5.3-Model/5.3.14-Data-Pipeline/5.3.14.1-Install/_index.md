@@ -21,8 +21,4 @@ sudo systemctl start contract-data-processor contract-data-collector
 sudo systemctl status contract-data-collector contract-data-processor --no-pager
 ```
 
-{{% notice tip %}}
-📸 **Screenshot to take:** The `systemctl status` output of `contract-data-collector` and `contract-data-processor`: *active (running)*.
-{{% /notice %}}
-
 ![Two systemd services](/images/5-Workshop/5.6-Data-pipeline/pipeline-services.png)

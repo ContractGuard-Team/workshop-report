@@ -12,19 +12,11 @@ Agents 2/3 use Tavily (`web_search` through MCP) when the legal store lacks evid
 
 1. Sign in to [app.tavily.com](https://app.tavily.com) → **API Keys** → copy the default key (the Free plan is enough).
 
-{{% notice tip %}}
-📸 **Screenshot to take:** Tavily dashboard → **API Keys** (key hidden) and the remaining quota.
-{{% /notice %}}
-
 ![Tavily API key](/images/5-Workshop/model/tavily-key.png)
 
 #### Connect MCP to Tavily
 
 1. Store the keys in the secret: **Secrets Manager** → `contract-risk/prod/api-keys` → **Retrieve secret value** → **Edit** → **Add row** for `TAVILY_API_KEY` (the Tavily key) → **Save**. The `config` service hands them to the right service only.
-
-{{% notice tip %}}
-📸 **Screenshot to take:** Secrets Manager → **Edit** secret: the new `TAVILY_API_KEY` rows (values hidden).
-{{% /notice %}}
 
 ![Adding keys to the secret](/images/5-Workshop/model/secret-add-tavily.png)
 
@@ -83,9 +75,5 @@ except Exception as e:
     sys.exit("Connection FAILED: " + type(e).__name__)
 '
 ```
-
-{{% notice tip %}}
-📸 **Screenshot to take:** The EC2 terminal: the list of 2 result titles.
-{{% /notice %}}
 
 ![Tavily connection](/images/5-Workshop/model/tavily-connect-test.png)
